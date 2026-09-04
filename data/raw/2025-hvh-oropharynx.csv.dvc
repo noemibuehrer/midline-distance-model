@@ -1,0 +1,13 @@
+md5: 9c025077f7e59f9ed9596a32d22fa70e
+frozen: true
+deps:
+- path: 2025-hvh-oropharynx/data.csv
+  repo:
+    url: https://github.com/lycosystem/lydata
+    rev: 2025-hvh-oropharynx-v4
+    rev_lock: 4c41306c0d054fa99e776d06d3c8395883587db0
+outs:
+- md5: e239014a6d07c7b05aef6185b962a015
+  size: 70816
+  hash: md5
+  path: 2025-hvh-oropharynx.csv

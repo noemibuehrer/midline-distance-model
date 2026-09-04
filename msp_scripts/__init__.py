@@ -1,0 +1,1 @@
+from msp_scripts import config

@@ -1,0 +1,2614 @@
+schema: '2.0'
+stages:
+  sample-midline:
+    cmd: "lyscripts sample --configs models/configs/midline_distance.ly.yaml --configs
+      models/configs/max_llh.ly.yaml --configs models/configs/sampling.ly.yaml\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: models/configs/midline_distance.ly.yaml
+      hash: md5
+      md5: 6016de86ec201c3bf474abb369e057b9
+      size: 672
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    params:
+      models/configs/max_llh.ly.yaml:
+        modalities:
+          max_llh:
+            spec: 1.0
+            sens: 1.0
+            kind: pathological
+        version: 1
+      models/configs/sampling.ly.yaml:
+        sampling:
+          storage_file: models/samples/midline_distance_sampling.hdf5
+          history_file: models/histories/midline_distance_sampling.csv
+          dataset: mcmc
+          seed: 42
+          walkers_per_dim: 15
+          check_interval: 50
+          trust_factor: 50
+          relative_thresh: 0.05
+          thin_by: 10
+          num_steps: 100
+          inverse_temp: 1
+        version: 1
+    outs:
+    - path: models/histories/midline_distance_sampling.csv
+      hash: md5
+      md5: 1e109543deb4a69da882442384a46bb4
+      size: 10666
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+  prevalences-II-III-IV:
+    cmd: "lyscripts compute prevalences --configs models/configs/midline_distance.ly.yaml
+      --configs models/configs/sampling.ly.yaml --configs models/configs/scenarios/scenarios_prev.ly.yaml
+      --prevalences.file models/prevalences/prev_II_III_IV.hdf5 --data.source data/processed/dataset.csv\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 8a926b49e0ed68b1067d4174eb09fb8b
+      size: 733534
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    params:
+      models/configs/midline_distance.ly.yaml:
+        data:
+          source: data/processed/dataset.csv
+          cohort_bins:
+          - -.inf
+          - 0
+          - 10
+          - 20
+          - .inf
+        distributions:
+          early:
+            kind: frozen
+            func: binomial
+            params:
+              p: 0.3
+          late:
+            kind: parametric
+            func: binomial
+            params:
+              p: 0.5
+        graph:
+          tumor:
+            T:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VII
+          lnl:
+            I:
+            - II
+            II:
+            - III
+            III:
+            - IV
+            IV:
+            - V
+            V: []
+            VII: []
+        model:
+          class_name: Midline
+          constructor: binary
+          max_time: 10
+          kwargs:
+            is_symmetric:
+              tumor_spread: false
+              lnl_spread: true
+            use_central: false
+            use_midext_evo: true
+            use_mixing: true
+            cohorts:
+              0: false
+              1: true
+              2: true
+              3: true
+            marginalise_unknown: true
+        version: 1
+      models/configs/scenarios/scenarios_prev.ly.yaml:
+        modalities:
+          max_llh:
+            spec: 1.0
+            sens: 1.0
+            kind: pathological
+        scenarios:
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        version: 1
+    outs:
+    - path: models/prevalences/prev_II_III_IV.hdf5
+      hash: md5
+      md5: 738e10e5f0df200129b68eeeed8306a7
+      size: 15714624
+  pre-process-data:
+    cmd: "python msp_scripts/dataset.py data/raw/2021-clb-oropharynx.csv data/raw/2021-usz-oropharynx.csv
+      data/raw/2023-clb-multisite.csv data/raw/2023-isb-multisite.csv data/raw/2025-hvh-oropharynx.csv
+      --metrics-file=data/raw/2021-usz-oropharynx-metrics.csv --output-path=data/processed/dataset.csv\n"
+    deps:
+    - path: data/raw/2021-clb-oropharynx.csv
+      hash: md5
+      md5: b39df5b5dbe9b99f3b7f7062530f3cda
+      size: 88102
+    - path: data/raw/2021-usz-oropharynx-metrics.csv
+      hash: md5
+      md5: 7c9412b5b7dae440b7393424836d8e6d
+      size: 183766
+    - path: data/raw/2021-usz-oropharynx.csv
+      hash: md5
+      md5: 6528695ea45b220e832a7120c773a76a
+      size: 169719
+    - path: data/raw/2023-clb-multisite.csv
+      hash: md5
+      md5: c7122e540ab30ab014761100b173623e
+      size: 108673
+    - path: data/raw/2023-isb-multisite.csv
+      hash: md5
+      md5: 079ded521440c0cf66f16fe77dc00ef6
+      size: 193281
+    - path: data/raw/2025-hvh-oropharynx.csv
+      hash: md5
+      md5: e239014a6d07c7b05aef6185b962a015
+      size: 70816
+    - path: msp_scripts/dataset.py
+      hash: md5
+      md5: cffda85b6f416569c9c9ed715482781b
+      size: 3179
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+  risks-contra:
+    cmd: "lyscripts compute risks --configs models/configs/sampling.ly.yaml --configs
+      models/configs/midline_distance.ly.yaml --configs models/configs/scenarios/scenarios_risk.ly.yaml
+      --risks.file models/risks/risks_contra.hdf5\n"
+    deps:
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    params:
+      models/configs/midline_distance.ly.yaml:
+        data:
+          source: data/processed/dataset.csv
+          cohort_bins:
+          - -.inf
+          - 0
+          - 10
+          - 20
+          - .inf
+        distributions:
+          early:
+            kind: frozen
+            func: binomial
+            params:
+              p: 0.3
+          late:
+            kind: parametric
+            func: binomial
+            params:
+              p: 0.5
+        graph:
+          tumor:
+            T:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VII
+          lnl:
+            I:
+            - II
+            II:
+            - III
+            III:
+            - IV
+            IV:
+            - V
+            V: []
+            VII: []
+        model:
+          class_name: Midline
+          constructor: binary
+          max_time: 10
+          kwargs:
+            is_symmetric:
+              tumor_spread: false
+              lnl_spread: true
+            use_central: false
+            use_midext_evo: true
+            use_mixing: true
+            cohorts:
+              0: false
+              1: true
+              2: true
+              3: true
+            marginalise_unknown: true
+        version: 1
+      models/configs/scenarios/scenarios_risk.ly.yaml:
+        modalities:
+          CT:
+            spec: 0.76
+            sens: 0.81
+          FNA:
+            spec: 0.98
+            sens: 0.8
+        scenarios:
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              I: true
+        - t_stages:
+          - early
+          cohort: 0
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - early
+          cohort: 1
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - early
+          cohort: 1
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - late
+          cohort: 1
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - early
+          cohort: 2
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - early
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              II: true
+        - t_stages:
+          - late
+          cohort: 0
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+              FNA:
+                II: true
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 1
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 1
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 2
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: false
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              III: true
+        - t_stages:
+          - late
+          cohort: 0
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: false
+                V: false
+                VII: false
+              FNA:
+                III: true
+          involvement:
+            contra:
+              IV: true
+        - t_stages:
+          - late
+          cohort: 2
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              IV: true
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: false
+                IV: false
+                V: false
+                VII: false
+          involvement:
+            contra:
+              IV: true
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: false
+                V: false
+                VII: false
+              FNA:
+                III: true
+          involvement:
+            contra:
+              IV: true
+        - t_stages:
+          - late
+          cohort: 0
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+            contra:
+              CT:
+                I: false
+                II: true
+                III: true
+                IV: true
+                V: false
+                VII: false
+              FNA:
+                IV: true
+          involvement:
+            contra:
+              V: true
+        - t_stages:
+          - late
+          cohort: 3
+          mode: HMM
+          diagnosis:
+            ipsi:
+              CT:
+                I: true
+                II: true
+                III: true
+                IV: true
+                V: true
+                VII: true
+            contra:
+              CT:
+                I: true
+                II: true
+                III: true
+                IV: true
+                V: true
+                VII: false
+          involvement:
+            contra:
+              VII: true
+        version: 1
+    outs:
+    - path: models/risks/risks_contra.hdf5
+      hash: md5
+      md5: 9ce06007f2e838fc0c220168669e683e
+      size: 5531344
+  prevalences-ipsi:
+    cmd: "lyscripts compute prevalences --configs models/configs/midline_distance.ly.yaml
+      --configs models/configs/sampling.ly.yaml --configs models/configs/scenarios/scenarios_prev_ipsi.ly.yaml
+      --prevalences.file models/prevalences/prevalence_ipsi.hdf5 --data.source data/processed/dataset.csv\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    params:
+      models/configs/midline_distance.ly.yaml:
+        data:
+          source: data/processed/dataset.csv
+          cohort_bins:
+          - -.inf
+          - 0
+          - 10
+          - 20
+          - .inf
+        distributions:
+          early:
+            kind: frozen
+            func: binomial
+            params:
+              p: 0.3
+          late:
+            kind: parametric
+            func: binomial
+            params:
+              p: 0.5
+        graph:
+          tumor:
+            T:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VII
+          lnl:
+            I:
+            - II
+            II:
+            - III
+            III:
+            - IV
+            IV:
+            - V
+            V: []
+            VII: []
+        model:
+          class_name: Midline
+          constructor: binary
+          max_time: 10
+          kwargs:
+            is_symmetric:
+              tumor_spread: false
+              lnl_spread: true
+            use_central: false
+            use_midext_evo: true
+            use_mixing: true
+            cohorts:
+              0: false
+              1: true
+              2: true
+              3: true
+            marginalise_unknown: true
+        version: 1
+      models/configs/scenarios/scenarios_prev_ipsi.ly.yaml:
+        modalities:
+          max_llh:
+            spec: 1.0
+            sens: 1.0
+            kind: pathological
+        scenarios:
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+                III: false
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: true
+                III: false
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: false
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: false
+                III: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+                IV: false
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: true
+                IV: false
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: false
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                III: false
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - early
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: false
+                IV: true
+            contra:
+              max_llh: {}
+        - t_stages:
+          - late
+          midext:
+          diagnosis:
+            ipsi:
+              max_llh:
+                II: false
+                IV: true
+            contra:
+              max_llh: {}
+        version: 1
+    outs:
+    - path: models/prevalences/prevalence_ipsi.hdf5
+      hash: md5
+      md5: 553a7b1f4f37a74055ca6a8e4dae3c93
+      size: 5824384
+  prevalences-contra:
+    cmd: "lyscripts compute prevalences --configs models/configs/midline_distance.ly.yaml
+      --configs models/configs/sampling.ly.yaml --configs models/configs/scenarios/scenarios_prev_contra.ly.yaml
+      --prevalences.file models/prevalences/prevalence_contra.hdf5 --data.source data/processed/dataset.csv\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    params:
+      models/configs/midline_distance.ly.yaml:
+        data:
+          source: data/processed/dataset.csv
+          cohort_bins:
+          - -.inf
+          - 0
+          - 10
+          - 20
+          - .inf
+        distributions:
+          early:
+            kind: frozen
+            func: binomial
+            params:
+              p: 0.3
+          late:
+            kind: parametric
+            func: binomial
+            params:
+              p: 0.5
+        graph:
+          tumor:
+            T:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VII
+          lnl:
+            I:
+            - II
+            II:
+            - III
+            III:
+            - IV
+            IV:
+            - V
+            V: []
+            VII: []
+        model:
+          class_name: Midline
+          constructor: binary
+          max_time: 10
+          kwargs:
+            is_symmetric:
+              tumor_spread: false
+              lnl_spread: true
+            use_central: false
+            use_midext_evo: true
+            use_mixing: true
+            cohorts:
+              0: false
+              1: true
+              2: true
+              3: true
+            marginalise_unknown: true
+        version: 1
+      models/configs/scenarios/scenarios_prev_contra.ly.yaml:
+        modalities:
+          max_llh:
+            spec: 1.0
+            sens: 1.0
+            kind: pathological
+        scenarios:
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - late
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - late
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                III: true
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - late
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                IV: true
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - late
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: true
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: true
+                III: false
+        - t_stages:
+          - early
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 0
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 1
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 2
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          cohort: 3
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - early
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          midext: false
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        - t_stages:
+          - late
+          midext: true
+          diagnosis:
+            ipsi:
+              max_llh: {}
+            contra:
+              max_llh:
+                II: false
+                III: true
+        version: 1
+    outs:
+    - path: models/prevalences/prevalence_contra.hdf5
+      hash: md5
+      md5: 70f5f403652d2adb0de17b7d191d00fb
+      size: 19787552
+  volume-analysis:
+    cmd: "python msp_scripts/plots/msp_volumes.py\n"
+    deps:
+    - path: 
+        data/processed/volumes_crop_reference=GTVp_crop_margin=0_20260807_151808.csv
+      hash: md5
+      md5: 9a14a69c6d0c4bc52d6c7026791658fc
+      size: 19043
+    - path: msp_scripts/plots/msp_volumes.py
+      hash: md5
+      md5: 8ffa25957cad3072d01d9fa6beb1a1f7
+      size: 2213
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/msp_performance_assessment.pdf
+      hash: md5
+      md5: 4a6d04d0375f6c97abc1d70aaec5db96
+      size: 23797
+  involvement-contra:
+    cmd: "python msp_scripts/plots/involvement_data_contra.py\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: msp_scripts/plots/involvement_data_contra.py
+      hash: md5
+      md5: 3e105af51f9f6c3c215412c537a70236
+      size: 4845
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/involvement_data_contra.pdf
+      hash: md5
+      md5: a9647c2a6129a9e85a62c954b4d65ee7
+      size: 26251
+    - path: reports/prev_dist_contra.json
+      hash: md5
+      md5: 89815886f4ca08c24a57550092ed6464
+      size: 4174
+  cohort-evolvement:
+    cmd: "python msp_scripts/plots/cohort_evolvement.py\n"
+    deps:
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: msp_scripts/plots/cohort_evolvement.py
+      hash: md5
+      md5: a91e2a8a2bc5fb579888839f0c51647f
+      size: 3340
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/cohort_evolvement.pdf
+      hash: md5
+      md5: 1e0166e13f7ba3a3915566a2eb734147
+      size: 19758
+  probability-extended:
+    cmd: "python msp_scripts/plots/prob_extended.py\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: msp_scripts/plots/prob_extended.py
+      hash: md5
+      md5: d3b61cdc1736546ba0e654ba94b84d1c
+      size: 7563
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/prob_cohorts.pdf
+      hash: md5
+      md5: 9a6f7caf163a45d312cbe70f39892e98
+      size: 26396
+    - path: reports/figures/prob_extended.pdf
+      hash: md5
+      md5: 778801d277528c45350301520bd0fc94
+      size: 19513
+  plot-prevalences-contra-II-III-IV:
+    cmd: "python msp_scripts/plots/contra_prevalences_II_III_IV.py\n"
+    deps:
+    - path: models/prevalences/prevalence_contra.hdf5
+      hash: md5
+      md5: 70f5f403652d2adb0de17b7d191d00fb
+      size: 19787552
+    - path: models/prevalences/prevalence_ipsi.hdf5
+      hash: md5
+      md5: 553a7b1f4f37a74055ca6a8e4dae3c93
+      size: 5824384
+    - path: msp_scripts/plots/contra_prevalences_II_III_IV.py
+      hash: md5
+      md5: 5fcc2b8368b444e85f9ba4bed2e7201b
+      size: 5210
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_prevalences_II_III_IV.pdf
+      hash: md5
+      md5: b5e39307052b255ba917326859399aad
+      size: 43007
+  plot-prevalences-contra-II-III-IV-marg:
+    cmd: "python msp_scripts/plots/contra_prevalences_II_III_IV_marg.py\n"
+    deps:
+    - path: models/prevalences/prevalence_contra.hdf5
+      hash: md5
+      md5: 70f5f403652d2adb0de17b7d191d00fb
+      size: 19787552
+    - path: msp_scripts/plots/contra_prevalences_II_III_IV_marg.py
+      hash: md5
+      md5: aa6e7d6f9925f04fd76a4e9e3da684c7
+      size: 3494
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_prevalences_II_III_IV_marg.pdf
+      hash: md5
+      md5: 98efba2ba86a0c9b33e654f62e1c3c4c
+      size: 31176
+  plot-prevalences-contra-II-III-comb:
+    cmd: "python msp_scripts/plots/contra_prevalences_II_III_comb.py\n"
+    deps:
+    - path: models/prevalences/prevalence_contra.hdf5
+      hash: md5
+      md5: 70f5f403652d2adb0de17b7d191d00fb
+      size: 19787552
+    - path: msp_scripts/plots/contra_prevalences_II_III_comb.py
+      hash: md5
+      md5: d1657b2fa284f2e94171d8e1691767e9
+      size: 3774
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_prevalences_II_III_comb.pdf
+      hash: md5
+      md5: 829c5adff0015ce268def36523a6bd87
+      size: 38569
+  plot-prevalences-contra-III-comb-marg:
+    cmd: "python msp_scripts/plots/contra_prevalences_III_comb_marg.py\n"
+    deps:
+    - path: models/prevalences/prevalence_contra.hdf5
+      hash: md5
+      md5: 70f5f403652d2adb0de17b7d191d00fb
+      size: 19787552
+    - path: msp_scripts/plots/contra_prevalences_III_comb_marg.py
+      hash: md5
+      md5: 0b803f514358ec446120b58e33b8dd21
+      size: 3561
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_prevalences_III_comb_marg.pdf
+      hash: md5
+      md5: f37241c96999d9f36b57c85dbf8715c0
+      size: 29599
+  plot-prevalences-ipsi-II:
+    cmd: "python msp_scripts/plots/ipsi_prevalences_II.py\n"
+    deps:
+    - path: models/prevalences/prevalence_ipsi.hdf5
+      hash: md5
+      md5: 553a7b1f4f37a74055ca6a8e4dae3c93
+      size: 5824384
+    - path: msp_scripts/plots/ipsi_prevalences_II.py
+      hash: md5
+      md5: bba8cb6cd100b0ddf444ce42039b33ae
+      size: 3407
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/ipsi_prevalences_II.pdf
+      hash: md5
+      md5: a6c92b15bf51aad1d560b7580168ca54
+      size: 27579
+  plot-prevalences-ipsi-III:
+    cmd: "python msp_scripts/plots/ipsi_prevalences_III.py\n"
+    deps:
+    - path: models/prevalences/prevalence_ipsi.hdf5
+      hash: md5
+      md5: 553a7b1f4f37a74055ca6a8e4dae3c93
+      size: 5824384
+    - path: msp_scripts/plots/ipsi_prevalences_III.py
+      hash: md5
+      md5: 8981fe3c7d6c55166b98e688684cf2e3
+      size: 3470
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/ipsi_prevalences_III.pdf
+      hash: md5
+      md5: 3e1a797785decac55585c21f5a9b0248
+      size: 27454
+  plot-prevalences-ipsi-IV:
+    cmd: "python msp_scripts/plots/ipsi_prevalences_IV.py\n"
+    deps:
+    - path: models/prevalences/prevalence_ipsi.hdf5
+      hash: md5
+      md5: 553a7b1f4f37a74055ca6a8e4dae3c93
+      size: 5824384
+    - path: msp_scripts/plots/ipsi_prevalences_IV.py
+      hash: md5
+      md5: 3a9e1d5c6ed6ff16567e73b02671e163
+      size: 3382
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/ipsi_prevalences_IV.pdf
+      hash: md5
+      md5: 4bf23be2135dd27b4c677908d5bdbd78
+      size: 25203
+  plot-risks-contra:
+    cmd: "python msp_scripts/plots/contra_risks.py\n"
+    deps:
+    - path: models/risks/risks_contra.hdf5
+      hash: md5
+      md5: 9ce06007f2e838fc0c220168669e683e
+      size: 5531344
+    - path: msp_scripts/plots/contra_risks.py
+      hash: md5
+      md5: 07f4b933b40a50f97e70f196722efa74
+      size: 3271
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/risks_contra.pdf
+      hash: md5
+      md5: e559ff81968846ee7dc28e6fbc8f84d3
+      size: 24307
+    - path: reports/mean_risks_contra.json
+      hash: md5
+      md5: d2c14ec3e37000078440e91607114127
+      size: 2642
+  plot-distance-distribution:
+    cmd: "python msp_scripts/plots/dist_midline_distances.py\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: msp_scripts/plots/dist_midline_distances.py
+      hash: md5
+      md5: 46c284d5ca7566f2792e8fbf57ae2369
+      size: 2481
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/distribution_midline_distance.pdf
+      hash: md5
+      md5: 507a227d6bc43b41fc6667d20230fe36
+      size: 25316
+  plot-discrepancy:
+    cmd: "python msp_scripts/plots/discrepancy_clin_alg_ext.py\n"
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 31be6861d405588e28543065ddec6cd5
+      size: 737884
+    - path: msp_scripts/plots/discrepancy_clin_alg_ext.py
+      hash: md5
+      md5: 8dd694981924ab2a49eb83088f831b29
+      size: 6909
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_inv_discrepancy.pdf
+      hash: md5
+      md5: 5bc774f9bc664a439749ad0ae3a1d5b5
+      size: 19262
+    - path: reports/figures/lat_discrepancy.pdf
+      hash: md5
+      md5: 5bdc25ae467eb67934e2fd1795ecefad
+      size: 17863
+  plot-mcmc-diagnostics:
+    cmd: "python msp_scripts/plots/mcmc_diagnostics.py\n"
+    deps:
+    - path: models/histories/midline_distance_sampling.csv
+      hash: md5
+      md5: 1e109543deb4a69da882442384a46bb4
+      size: 10666
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: msp_scripts/plots/mcmc_diagnostics.py
+      hash: md5
+      md5: 8de09584de9775e3414cc5ce523c2d73
+      size: 5003
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/burnin_history.pdf
+      hash: md5
+      md5: 2aedc229298d9c2304cccf9450b11080
+      size: 22117
+    - path: reports/figures/mcmc_cornerplot.pdf
+      hash: md5
+      md5: 7334a9b958fd0c11b7955236c0179eba
+      size: 5950511
+    - path: reports/figures/mcmc_traceplot.pdf
+      hash: md5
+      md5: e16af9648c6ab47a1c7b4c2a263b6a50
+      size: 5535048
+  plot-contra-evolution:
+    cmd: "python msp_scripts/plots/contra_state_evolution.py\n"
+    deps:
+    - path: models/samples/midline_distance_sampling.hdf5
+      hash: md5
+      md5: 4c3799a78bb9797791cc9fc24b07e1a7
+      size: 668143752
+    - path: msp_scripts/plots/contra_state_evolution.py
+      hash: md5
+      md5: 84cc26e35f58190311f2386f86f4b21e
+      size: 4180
+    - path: uv.lock
+      hash: md5
+      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
+      size: 1010519
+    outs:
+    - path: reports/figures/contra_state_evo.pdf
+      hash: md5
+      md5: 597ebabccd2bfad00359e8371cd9c227
+      size: 67477

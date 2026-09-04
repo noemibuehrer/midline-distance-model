@@ -1,0 +1,231 @@
+version: 1
+
+modalities:
+  CT:
+    spec: 0.76
+    sens: 0.81
+  FNA:
+    spec: 0.98
+    sens: 0.80
+
+scenarios:
+# contra LNL I
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: true, IV: false, V: false, VII: false}
+    involvement:
+      contra: {I: true}
+
+# contra LNL II
+
+  - t_stages: [early]
+    cohort: 0
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+  - t_stages: [early]
+    cohort: 1
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+  - t_stages: [early]
+    cohort: 1
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+  - t_stages: [late]
+    cohort: 1
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+
+  - t_stages: [early]
+    cohort: 2
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+  - t_stages: [early]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {II: true}
+
+# contra LNL III
+  - t_stages: [late]
+    cohort: 0
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+        FNA: {II: true}
+    involvement:
+      contra: {III: true}
+
+  - t_stages: [late]
+    cohort: 1
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {III: true}
+
+  - t_stages: [late]
+    cohort: 1
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {III: true}
+
+  - t_stages: [late]
+    cohort: 2
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {III: true}
+
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: false, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {III: true}
+
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {III: true}
+
+# contra LNL IV
+  - t_stages: [late]
+    cohort: 0
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: true, IV: false, V: false, VII: false}
+        FNA: {III: true}
+    involvement:
+      contra: {IV: true}
+
+  - t_stages: [late]
+    cohort: 2
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: true, IV: false, V: false, VII: false}
+    involvement:
+      contra: {IV: true}
+
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: false, IV: false, V: false, VII: false}
+    involvement:
+      contra: {IV: true}
+
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: true, IV: false, V: false, VII: false}
+        FNA: {III: true}
+    involvement:
+      contra: {IV: true}
+
+# contra LNL V
+  - t_stages: [late]
+    cohort: 0
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+      contra:
+        CT: {I: false, II: true, III: true, IV: true, V: false, VII: false}
+        FNA: {IV: true}
+    involvement:
+      contra: {V: true}
+
+# contra LNL VII
+  - t_stages: [late]
+    cohort: 3
+    mode: "HMM"
+    diagnosis:
+      ipsi:
+        CT: {I: true, II: true, III: true, IV: true, V: true, VII: true}
+      contra:
+        CT: {I: true, II: true, III: true, IV: true, V: true, VII: false}
+    involvement:
+      contra: {VII: true}

@@ -1,0 +1,503 @@
+version: 1
+
+modalities:
+  max_llh:
+    spec: 1.0
+    sens: 1.0
+    kind: pathological
+
+scenarios:
+# LNL II
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+
+  - t_stages: [early]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [early]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+  - t_stages: [late]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True}
+
+# LNL III
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  
+  - t_stages: [early]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [early]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+  - t_stages: [late]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {III: True}
+
+# LNL IV
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+
+  - t_stages: [early]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [early]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+  - t_stages: [late]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {IV: True}
+
+
+# LNL II & III
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  
+  - t_stages: [early]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [early]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+  - t_stages: [late]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: True}
+
+# LNL II w/o III
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: True, III: False}
+
+
+# LNL III w/o II
+  - t_stages: [early]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [early]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [early]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [early]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    cohort: 0
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    cohort: 1
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    cohort: 2
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    cohort: 3
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  
+  - t_stages: [early]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [early]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    midext: false
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}
+  - t_stages: [late]
+    midext: true
+    diagnosis:
+      ipsi:
+        max_llh: {}
+      contra:
+        max_llh: {II: False, III: True}

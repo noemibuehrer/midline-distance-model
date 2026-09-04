@@ -1,0 +1,41 @@
+version: 1
+
+model:
+  class_name: Midline
+  constructor: binary
+  max_time: 10
+  kwargs:
+    is_symmetric:
+      tumor_spread: false
+      lnl_spread: true
+    use_central: false
+    use_midext_evo: true
+    use_mixing: true
+    cohorts: {0: false, 1: true, 2: true, 3: true}
+    marginalise_unknown: true
+
+graph:
+  tumor:
+    T: [I, II, III, IV, V, VII]
+  
+  lnl:
+    I: [II]
+    II: [III]
+    III: [IV]
+    IV: [V]
+    V: []
+    VII: []
+
+data:
+  source: data/processed/dataset.csv
+  cohort_bins: [-.inf, 0, 10, 20, .inf]
+
+distributions:
+  early:
+    kind: frozen
+    func: binomial
+    params: {p: 0.3}
+  late:
+    kind: parametric
+    func: binomial
+    params: {p: 0.5}

@@ -1,0 +1,13 @@
+md5: 39cf8241152c32516daaaa558b2ad268
+frozen: true
+deps:
+- path: 2021-clb-oropharynx/data.csv
+  repo:
+    url: https://github.com/lycosystem/lydata
+    rev: 2021-clb-oropharynx-v2
+    rev_lock: 4c41306c0d054fa99e776d06d3c8395883587db0
+outs:
+- md5: b39df5b5dbe9b99f3b7f7062530f3cda
+  size: 88102
+  hash: md5
+  path: 2021-clb-oropharynx.csv
