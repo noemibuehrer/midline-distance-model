@@ -72,10 +72,10 @@ def main():
 
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols)
 
-    axes.plot(time_steps, probs_mean[:, 0] * 100, 'o-', color=colors[0], label=r'coh. 0: $d_{MSP} < 0$')
-    axes.plot(time_steps, probs_mean[:, 1] * 100, 'o-', color=colors[1], label=r'coh. 1: $0 \leq d_{MSP} < 10$')
-    axes.plot(time_steps, probs_mean[:, 2] * 100, 'o-', color=colors[2], label=r'coh. 2: $10 \leq d_{MSP} < 20$')
-    axes.plot(time_steps, probs_mean[:, 3] * 100, 'o-', color=colors[3], label=r'coh. 3: $20 \leq d_{MSP}$')
+    axes.plot(time_steps, probs_mean[:, 0] * 100, 'o-', color=colors[0], label=r'coh. 0: $d_{MSP} \leq 0$')
+    axes.plot(time_steps, probs_mean[:, 1] * 100, 'o-', color=colors[1], label=r'coh. 1: $0 < d_{MSP} \leq 10$')
+    axes.plot(time_steps, probs_mean[:, 2] * 100, 'o-', color=colors[2], label=r'coh. 2: $10 < d_{MSP} \leq 20$')
+    axes.plot(time_steps, probs_mean[:, 3] * 100, 'o-', color=colors[3], label=r'coh. 3: $d_{MSP} > 20$')
 
     width = 0.38
     axes.bar(time_steps - width / 2, early_prior * 100, width=width, alpha=0.5, color = colors[4], label='early prior')

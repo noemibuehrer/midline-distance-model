@@ -13,10 +13,16 @@ def group_and_plot(
     column: str,
     axes: Axes,
     colors: list[str],
+    order: list = None,
 ) -> None:
     grouped = df.groupby(by=column)
     counts = grouped.count().T
     aggregated = 100 * grouped.mean().T
+
+    if order is not None:
+        order = [v for v in order if v in counts.columns]
+        counts = counts[order]
+        aggregated = aggregated[order]
 
     # create edges with natural margins
     edges = np.linspace(0.9, 0.1, len(grouped) + 1)
@@ -67,7 +73,7 @@ def main():
 
 
     bins = [-20, -10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10, 15, 20, 25, 30]
-    interval_index = pd.IntervalIndex.from_breaks(bins, closed="left")
+    interval_index = pd.IntervalIndex.from_breaks(bins, closed="right")
 
     # Setup: keep patient IDs and distances together
     dist_cohorts_detailed = {}
@@ -82,13 +88,11 @@ def main():
 
     for name, mask in cohort_defs.items():
         cohort_data = data.loc[mask, [shared.COL.dist_to_midline]].copy()
-        #cohort_data.columns = cohort_data.columns.droplevel([0, 1])
-        cohort_data['bin'] = pd.cut(cohort_data[shared.COL.dist_to_midline], bins=bins, right=False, include_lowest=True)
+        cohort_data['bin'] = pd.cut(cohort_data[shared.COL.dist_to_midline], bins=bins, right=True)
         
         dist_cohorts_detailed[name] = cohort_data  # Keep full data for investigation
         dist_cohorts[name] = cohort_data['bin'].value_counts().sort_index().to_numpy()  # For plotting
 
-    print(data.loc[cohort_defs['Alg.: extended / Clin.: lateralised'], shared.COL.dist_to_midline])
     x = np.arange(len(interval_index))
     bottom = np.zeros(len(interval_index))
 
@@ -104,7 +108,7 @@ def main():
 
     # Use interval strings as x tick labels
     ax.set_xticks(x)
-    ax.set_xticklabels([f"[{iv.left:g}, {iv.right:g})" for iv in interval_index], rotation=45, ha="right")
+    ax.set_xticklabels([f"({iv.left:g}, {iv.right:g}]" for iv in interval_index], rotation=45, ha="right")
 
     ax.set_xlabel("Midline distance [mm]")
     ax.set_ylabel("Number of patients")
@@ -130,20 +134,21 @@ def main():
     )
     suplevels = ['I', 'II', 'III', 'IV', 'V', 'VII']
 
+    desired_order = [r"$d_{MSP} \leq 0$", r"$0 < d_{MSP} \leq 10$", r"$10 < d_{MSP} \leq 20$", r"$d_{MSP} > 20$"]
     colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"]]
     cohort_data1 = data.loc[(data[shared.COL.midext_ct] != data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
     cohort_data2 = data.loc[(data[shared.COL.midext_ct] == data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
     cohort_data3 = data[[*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
 
     def categorize_distmid(value):
-        if value < 0:
-            return '-inf < x < 0'
-        elif value < 10:
-            return '0 ≤ x < 10'
-        elif value < 20:
-            return '10 ≤ x < 20'
+        if value <= 0:
+            return r"$d_{MSP} \leq 0$"
+        elif value <= 10:
+            return r"$0 < d_{MSP} \leq 10$"
+        elif value <= 20:
+            return r"$10 < d_{MSP} \leq 20$"
         else:
-            return 'x ≥ 20'
+            return r"$d_{MSP} > 20$"
 
     cohort_data1[shared.COL.dist_to_midline] = cohort_data1[shared.COL.dist_to_midline].apply(categorize_distmid)
     cohort_data2[shared.COL.dist_to_midline] = cohort_data2[shared.COL.dist_to_midline].apply(categorize_distmid)
@@ -164,9 +169,9 @@ def main():
 
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharey=True)
 
-    group_and_plot(cohort_data1, 'dist_to_midline', axes[0], colors)
-    group_and_plot(cohort_data2, 'dist_to_midline', axes[1], colors)
-    group_and_plot(cohort_data3, 'dist_to_midline', axes[2], colors)
+    group_and_plot(cohort_data1, 'dist_to_midline', axes[0], colors, desired_order)
+    group_and_plot(cohort_data2, 'dist_to_midline', axes[1], colors, desired_order)
+    group_and_plot(cohort_data3, 'dist_to_midline', axes[2], colors, desired_order)
 
     axes[0].set_ylabel('Contralateral prevalence [%]')
     axes[0].set_title(f'clinical ≠ algorithm ({len(cohort_data1)})')

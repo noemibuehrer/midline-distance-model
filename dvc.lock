@@ -2285,8 +2285,8 @@ stages:
       size: 737884
     - path: msp_scripts/plots/involvement_data_contra.py
       hash: md5
-      md5: 3e105af51f9f6c3c215412c537a70236
-      size: 4845
+      md5: 3125e242686ae70113ead6bb0dee1d85
+      size: 4841
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2294,12 +2294,12 @@ stages:
     outs:
     - path: reports/figures/involvement_data_contra.pdf
       hash: md5
-      md5: a9647c2a6129a9e85a62c954b4d65ee7
-      size: 26251
+      md5: 6e4fa85406505298b56d174a4dd551f1
+      size: 25538
     - path: reports/prev_dist_contra.json
       hash: md5
-      md5: 89815886f4ca08c24a57550092ed6464
-      size: 4174
+      md5: a50c6f73c2f8dc7d1a0284854220237f
+      size: 4164
   cohort-evolvement:
     cmd: "python msp_scripts/plots/cohort_evolvement.py\n"
     deps:
@@ -2309,7 +2309,7 @@ stages:
       size: 668143752
     - path: msp_scripts/plots/cohort_evolvement.py
       hash: md5
-      md5: a91e2a8a2bc5fb579888839f0c51647f
+      md5: e21225b43fb78f3a6ffa99ef3e7ac97c
       size: 3340
     - path: uv.lock
       hash: md5
@@ -2318,8 +2318,8 @@ stages:
     outs:
     - path: reports/figures/cohort_evolvement.pdf
       hash: md5
-      md5: 1e0166e13f7ba3a3915566a2eb734147
-      size: 19758
+      md5: efacf6b478deba4088f7abb222e5f734
+      size: 19970
   probability-extended:
     cmd: "python msp_scripts/plots/prob_extended.py\n"
     deps:
@@ -2333,8 +2333,8 @@ stages:
       size: 668143752
     - path: msp_scripts/plots/prob_extended.py
       hash: md5
-      md5: d3b61cdc1736546ba0e654ba94b84d1c
-      size: 7563
+      md5: 264dacc1ea5488e944960abc7880a4ff
+      size: 7304
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2342,11 +2342,11 @@ stages:
     outs:
     - path: reports/figures/prob_cohorts.pdf
       hash: md5
-      md5: 9a6f7caf163a45d312cbe70f39892e98
+      md5: f018e78f43a27aa63303be8c73f55c1e
       size: 26396
     - path: reports/figures/prob_extended.pdf
       hash: md5
-      md5: 778801d277528c45350301520bd0fc94
+      md5: 978b0a99f12ee35317c5aabe56036923
       size: 19513
   plot-prevalences-contra-II-III-IV:
     cmd: "python msp_scripts/plots/contra_prevalences_II_III_IV.py\n"
@@ -2361,8 +2361,8 @@ stages:
       size: 5824384
     - path: msp_scripts/plots/contra_prevalences_II_III_IV.py
       hash: md5
-      md5: 5fcc2b8368b444e85f9ba4bed2e7201b
-      size: 5210
+      md5: e2d6cfb899c04348177ffc52ab1b6426
+      size: 5219
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2370,8 +2370,8 @@ stages:
     outs:
     - path: reports/figures/contra_prevalences_II_III_IV.pdf
       hash: md5
-      md5: b5e39307052b255ba917326859399aad
-      size: 43007
+      md5: 8888c5d982d193c4409094b1f6dcd28a
+      size: 43363
   plot-prevalences-contra-II-III-IV-marg:
     cmd: "python msp_scripts/plots/contra_prevalences_II_III_IV_marg.py\n"
     deps:
@@ -2401,8 +2401,8 @@ stages:
       size: 19787552
     - path: msp_scripts/plots/contra_prevalences_II_III_comb.py
       hash: md5
-      md5: d1657b2fa284f2e94171d8e1691767e9
-      size: 3774
+      md5: 756d526137b0d76894096595215ff3a8
+      size: 3783
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2410,8 +2410,8 @@ stages:
     outs:
     - path: reports/figures/contra_prevalences_II_III_comb.pdf
       hash: md5
-      md5: 829c5adff0015ce268def36523a6bd87
-      size: 38569
+      md5: 3e283a4bd0cda4051aa92feba8e69dae
+      size: 38923
   plot-prevalences-contra-III-comb-marg:
     cmd: "python msp_scripts/plots/contra_prevalences_III_comb_marg.py\n"
     deps:
@@ -2545,8 +2545,8 @@ stages:
       size: 737884
     - path: msp_scripts/plots/discrepancy_clin_alg_ext.py
       hash: md5
-      md5: 8dd694981924ab2a49eb83088f831b29
-      size: 6909
+      md5: 911f6182791283748eb7e595eb9e8785
+      size: 7191
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2554,11 +2554,11 @@ stages:
     outs:
     - path: reports/figures/contra_inv_discrepancy.pdf
       hash: md5
-      md5: 5bc774f9bc664a439749ad0ae3a1d5b5
-      size: 19262
+      md5: 80d941161b096914cd4ec72afb4aad97
+      size: 21786
     - path: reports/figures/lat_discrepancy.pdf
       hash: md5
-      md5: 5bdc25ae467eb67934e2fd1795ecefad
+      md5: df757dac1474750561aba81f7267cf3f
       size: 17863
   plot-mcmc-diagnostics:
     cmd: "python msp_scripts/plots/mcmc_diagnostics.py\n"

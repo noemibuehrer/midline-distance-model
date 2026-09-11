@@ -14,9 +14,9 @@ plot_colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"],
 xmax = [90, 45, 16]
 
 label_map = {
-    0: r"$d_{MSP} < 0$",
-    1: r"$0 < d_{MSP} < 10$",
-    2: r"$10 < d_{MSP} < 20$",
+    0: r"$d_{MSP} \leq 0$",
+    1: r"$0 < d_{MSP} \leq 10$",
+    2: r"$10 < d_{MSP} \leq 20$",
     3: r"$d_{MSP} > 20$",
 }
 

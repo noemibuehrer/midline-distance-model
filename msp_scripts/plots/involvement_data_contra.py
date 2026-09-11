@@ -15,18 +15,18 @@ import json
 from msp_scripts.config import FIGURES_DIR, PROCESSED_DATA_DIR, REPORTS_DIR
 
 
-desired_order = ['-inf < $d_{MSP}$ < 0', '0 ≤ $d_{MSP}$ < 10', '10 ≤ $d_{MSP}$ < 20', '$d_{MSP}$ ≥ 20']
+desired_order = [r"$d_{MSP} \leq 0$", r"$0 < d_{MSP} \leq 10$", r"$10 < d_{MSP} \leq 20$", r"$d_{MSP} > 20$"]
 colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"],]
 
 def categorise_distmid(value):
     if value < 0:
-        return r'-inf < $d_{MSP}$ < 0'
+        return r"$d_{MSP} \leq 0$"
     elif value < 10:
-        return r'0 ≤ $d_{MSP}$ < 10'
+        return r"$0 < d_{MSP} \leq 10$"
     elif value < 20:
-        return r'10 ≤ $d_{MSP}$ < 20'
+        return r"$10 < d_{MSP} \leq 20$"
     else:
-        return r'$d_{MSP}$ ≥ 20'
+        return r"$d_{MSP} > 20$"
     
 def group_and_plot(
     df: pd.DataFrame,

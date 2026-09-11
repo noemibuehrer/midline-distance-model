@@ -14,13 +14,13 @@ import pandas as pd
 from msp_scripts.config import FIGURES_DIR, SAMPLES_DIR, PROCESSED_DATA_DIR
 
 def categorise_distmid(value):
-    if value < 0:
+    if value <= 0:
         return 0
-    elif value < 10:
+    elif value <= 10:
         return 1
-    elif value < 20:
+    elif value <= 20:
         return 2
-    elif value >= 20:
+    elif value > 20:
         return 3
     else:
         return None
@@ -175,8 +175,6 @@ def main():
             color="#005ea8",
             label = f"data: {early[coh]} / {early['ext_tot_coh']}"
         )
-        #axes[coh].hist(cohort_probs_late[coh]*100, density=True, ec= COLORS2[coh], hatch='////', fill = False, label = f"late T-stage")
-        #axes[coh].hist(cohort_probs_late[coh]*100, alpha = 0.7, density=True, color=COLORS2[coh], label = f"late T-stage")
         axes[coh-1].hist(
             cohort_probs_late[coh] / (cohort_probs_late[1] + cohort_probs_late[2] + cohort_probs_late[3])*100,
             alpha = 0.7, density=True, color="#f17900", label = f"late T-stage")
