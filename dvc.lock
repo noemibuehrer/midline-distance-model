@@ -770,30 +770,6 @@ stages:
             sens: 0.8
         scenarios:
         - t_stages:
-          - late
-          cohort: 3
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: false
-                V: false
-                VII: false
-          involvement:
-            contra:
-              I: true
-        - t_stages:
           - early
           cohort: 0
           mode: HMM
@@ -850,7 +826,7 @@ stages:
               CT:
                 I: false
                 II: true
-                III: true
+                III: false
                 IV: false
                 V: false
                 VII: false
@@ -873,7 +849,7 @@ stages:
             ipsi:
               CT:
                 I: false
-                II: false
+                II: true
                 III: false
                 IV: false
                 V: false
@@ -914,30 +890,6 @@ stages:
             contra:
               II: true
         - t_stages:
-          - early
-          cohort: 3
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: false
-                III: false
-                IV: false
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: false
-                III: false
-                IV: false
-                V: false
-                VII: false
-          involvement:
-            contra:
-              II: true
-        - t_stages:
           - late
           cohort: 0
           mode: HMM
@@ -989,30 +941,6 @@ stages:
               III: true
         - t_stages:
           - late
-          cohort: 1
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: false
-                IV: false
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: false
-                IV: false
-                V: false
-                VII: false
-          involvement:
-            contra:
-              III: true
-        - t_stages:
-          - late
           cohort: 2
           mode: HMM
           diagnosis:
@@ -1020,14 +948,14 @@ stages:
               CT:
                 I: false
                 II: true
-                III: false
-                IV: false
+                III: true
+                IV: true
                 V: false
                 VII: false
             contra:
               CT:
                 I: false
-                II: true
+                II: false
                 III: false
                 IV: false
                 V: false
@@ -1083,162 +1011,12 @@ stages:
           involvement:
             contra:
               III: true
-        - t_stages:
-          - late
-          cohort: 0
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: false
-                V: false
-                VII: false
-              FNA:
-                III: true
-          involvement:
-            contra:
-              IV: true
-        - t_stages:
-          - late
-          cohort: 2
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: false
-                V: false
-                VII: false
-          involvement:
-            contra:
-              IV: true
-        - t_stages:
-          - late
-          cohort: 3
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: false
-                IV: false
-                V: false
-                VII: false
-          involvement:
-            contra:
-              IV: true
-        - t_stages:
-          - late
-          cohort: 3
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: false
-                V: false
-                VII: false
-              FNA:
-                III: true
-          involvement:
-            contra:
-              IV: true
-        - t_stages:
-          - late
-          cohort: 0
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-            contra:
-              CT:
-                I: false
-                II: true
-                III: true
-                IV: true
-                V: false
-                VII: false
-              FNA:
-                IV: true
-          involvement:
-            contra:
-              V: true
-        - t_stages:
-          - late
-          cohort: 3
-          mode: HMM
-          diagnosis:
-            ipsi:
-              CT:
-                I: true
-                II: true
-                III: true
-                IV: true
-                V: true
-                VII: true
-            contra:
-              CT:
-                I: true
-                II: true
-                III: true
-                IV: true
-                V: true
-                VII: false
-          involvement:
-            contra:
-              VII: true
         version: 1
     outs:
     - path: models/risks/risks_contra.hdf5
       hash: md5
-      md5: 9ce06007f2e838fc0c220168669e683e
-      size: 5531344
+      md5: 0055dcc532b40e31c8bad8bac1dd9016
+      size: 2914144
   prevalences-ipsi:
     cmd: "lyscripts compute prevalences --configs models/configs/midline_distance.ly.yaml
       --configs models/configs/sampling.ly.yaml --configs models/configs/scenarios/scenarios_prev_ipsi.ly.yaml
@@ -2368,7 +2146,7 @@ stages:
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
       size: 1010519
     outs:
-    - path: reports/figures/contra_prevalences_II_III_IV.pdf
+    - path: reports/figures/contra_prevalences_II_III.pdf
       hash: md5
       md5: 8888c5d982d193c4409094b1f6dcd28a
       size: 43363
@@ -2497,8 +2275,8 @@ stages:
     deps:
     - path: models/risks/risks_contra.hdf5
       hash: md5
-      md5: 9ce06007f2e838fc0c220168669e683e
-      size: 5531344
+      md5: 0055dcc532b40e31c8bad8bac1dd9016
+      size: 2914144
     - path: msp_scripts/plots/contra_risks.py
       hash: md5
       md5: 37394604e407c0cef480c0fd9cb75b0d

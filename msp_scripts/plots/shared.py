@@ -155,15 +155,15 @@ def dict_key(d):
 
 def get_label(scenario: ScenarioConfig) -> str:
     """Get the label for the scenario."""
-    t_stage_map = {"early": "early", "late": "late"}
-    midext_map = {False: "lateral", True: "mid-ext"}
+    t_stage_map = {"early": "T1/T2", "late": "T3/T4"}
+    midext_map = {False: "no ext.", True: "ext."}
 
     label = get_diag_label(scenario.diagnosis)
     m = scenario.midext
     t = scenario.t_stages[0]
     coh = scenario.cohort
     if coh == 0:
-        coh = "lateral"
+        coh = "no ext."
     else:
         coh = f"coh. {coh}"
     return f"{t_stage_map[t]}; {coh}; {label}"

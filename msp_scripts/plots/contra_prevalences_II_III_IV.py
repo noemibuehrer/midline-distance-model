@@ -23,15 +23,15 @@ label_map = {
 def main():
     """Plot the figure"""
 
-    nrows, ncols = 2, 3
+    nrows, ncols = 2, 2
     prevalences_file_contra = PREVALENCES_DIR / "prevalence_contra.hdf5"
     prevalences_file_ipsi = PREVALENCES_DIR / "prevalence_ipsi.hdf5"
-    plt.rcParams.update(shared.get_fontsizes(base = 9))
+    plt.rcParams.update(shared.get_fontsizes(base = 10))
     plt.rcParams.update(
         shared.get_figsizes(
             nrows=nrows,
             ncols=ncols,
-            aspect_ratio=2.5,
+            aspect_ratio=2.3,
             width=17,
             constrained_layout=True,
             tight_layout=True,
@@ -56,11 +56,11 @@ def main():
 
     output_path = FIGURES_DIR / "contra_prevalences_II_III_IV.pdf"
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex='col', figsize=(20*shared.CM_TO_INCH, 20*shared.CM_TO_INCH/4.*nrows))
-    fig.suptitle("Contralateral involvement according to midline distance in mm", fontweight='bold')
+    fig.suptitle("Contralateral involvement according to midline distance in mm", fontweight='bold', y=0.95)
 
     for i, t_stage in enumerate(["early", "late"]):
         axes[i, 0].set_ylabel(f"{t_stage} T-cat.", fontweight='bold')
-        for j, lnl in enumerate(['II', 'III', 'IV']):
+        for j, lnl in enumerate(['II', 'III',]):
             axes[0, j].set_title(f"LNL {lnl}", fontweight='bold')
             content = []
             # contralatera for different cohorts
@@ -126,12 +126,12 @@ def main():
             handles = handles + [blank]
             labels = labels + ['']
 
-            axes[i, j].legend(handles, labels, ncol=2, fontsize=7, labelspacing=0.3, borderpad=0.3, columnspacing=0.5)
+            axes[i, j].legend(handles, labels, ncol=3, fontsize=7.6, labelspacing=0.3, borderpad=0.3, columnspacing=0.5, loc='upper right')
             axes[i, j].set_yticks([])
-            axes[1, j].set_xlabel("prevalence [%]",)
+            axes[1, j].set_xlabel("prevalence [%]", fontweight="bold")
 
     fig.subplots_adjust(
-        wspace=0.2,   # horizontal space between columns
+        wspace=0.1,   # horizontal space between columns
         hspace=0.4,   # vertical space between rows
         left=0.06, right=0.98, top=0.92, bottom=0.1,
 )

@@ -13,14 +13,14 @@ from msp_scripts.config import FIGURES_DIR, REPORTS_DIR, RISKS_DIR
 
 def main():
     """Plot figure."""
-    nrows, ncols = 3, 1
-    plt.rcParams.update(shared.get_fontsizes(base=9))
+    nrows, ncols = 1, 2
+    plt.rcParams.update(shared.get_fontsizes(base=10))
     plt.rcParams.update(
         shared.get_figsizes(
             nrows=nrows,
             ncols=ncols,
-            width=19/2,
-            aspect_ratio=2.2,
+            width=17,
+            aspect_ratio=1.35,
         )
     )
     risks_file = RISKS_DIR / "risks_contra.hdf5"
@@ -28,10 +28,10 @@ def main():
     output_path = FIGURES_DIR / "risks_contra.pdf"
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex=True, dpi=300)
 
-    contents = {"II": [], "III": [], "IV": []}
-    mean_lists = {"II": [], "III": [], "IV": []}
-    mean_risks = {"I": {}, "II": {}, "III": {}, "IV": {}, "V": {}, "VII": {}}
-    counter = {"II": 0, "III": 0, "IV": 0}
+    contents = {"II": [], "III": []}
+    mean_lists = {"II": [], "III": []}
+    mean_risks = {"II": {}, "III": {},}
+    counter = {"II": 0, "III": 0,}
 
     colors = [COLORS["green"], COLORS["blue"], COLORS["orange"], COLORS["red"], "#6821ab", "#898d96"]
 
@@ -83,13 +83,15 @@ def main():
         contents[lnl] = [backup[i] for i in index]
 
     for ax, (lnl, content) in zip(axes, contents.items()):
-        draw(ax, content, xlims=(0,20), hist_kwargs={"bins": 60})
-        ax.set_ylabel(f"Contra LNL {lnl}", fontweight = "bold")
+        draw(ax, content, xlims=(0,13), hist_kwargs={"bins": 40})
+        ax.set_title(f"Contra LNL {lnl}", fontweight = "bold")
         ax.set_yticks([])
         ax.legend()
-    axes[0].set_ylim(0, 1.5)
-    axes[2].set_xlabel('risk [%]')
-    plt.savefig(output_path)
+    axes[0].set_ylim(0, 2.3)
+    axes[0].set_xlabel('risk [%]', fontweight="bold")
+    axes[1].set_xlabel('risk [%]', fontweight="bold")
+    plt.tight_layout()
+    plt.savefig(output_path, bbox_inches="tight", pad_inches=0.05)
 
 if __name__ == "__main__":
     main()
