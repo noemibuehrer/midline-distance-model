@@ -177,8 +177,8 @@ def get_diag_label(diagnosis: DiagnosisConfig) -> str:
     ]
     if len(ipsi_positive) > 0:
         label += "ipsi: " + ",".join(ipsi_positive)
-    else:
-        label += "ipsi: N0"
+    # else:
+    #     label += "ipsi: N0"
     if "FNA" in diagnosis.ipsi:
         label += " (FNA+)"
     
@@ -190,9 +190,12 @@ def get_diag_label(diagnosis: DiagnosisConfig) -> str:
     ]
     if len(contra_positive) > 0:
         label += "; contra: " + ",".join(contra_positive)
-    else:
-        label += "; contra: N0"
+    # else:
+    #     label += "; contra: N0"
     if "FNA" in diagnosis.contra:
         label += " (FNA+)"
+
+    if len(ipsi_positive) == 0 and len(contra_positive) == 0:
+        label += "N0"
 
     return label

@@ -26,7 +26,7 @@ def main():
     risks_file = RISKS_DIR / "risks_contra.hdf5"
 
     output_path = FIGURES_DIR / "risks_contra.pdf"
-    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex=True)
+    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex=True, dpi=300)
 
     contents = {"II": [], "III": [], "IV": []}
     mean_lists = {"II": [], "III": [], "IV": []}

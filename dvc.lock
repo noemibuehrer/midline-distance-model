@@ -2501,8 +2501,8 @@ stages:
       size: 5531344
     - path: msp_scripts/plots/contra_risks.py
       hash: md5
-      md5: 07f4b933b40a50f97e70f196722efa74
-      size: 3271
+      md5: 37394604e407c0cef480c0fd9cb75b0d
+      size: 3280
     - path: uv.lock
       hash: md5
       md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
@@ -2510,12 +2510,12 @@ stages:
     outs:
     - path: reports/figures/risks_contra.pdf
       hash: md5
-      md5: e559ff81968846ee7dc28e6fbc8f84d3
-      size: 24307
+      md5: b5a7c023a5083f753f82e468e4fd3972
+      size: 24289
     - path: reports/mean_risks_contra.json
       hash: md5
-      md5: d2c14ec3e37000078440e91607114127
-      size: 2642
+      md5: 8e90d9842b0695ed676c671cd96000eb
+      size: 2516
   plot-distance-distribution:
     cmd: "python msp_scripts/plots/dist_midline_distances.py\n"
     deps:
