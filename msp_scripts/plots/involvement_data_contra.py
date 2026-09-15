@@ -104,7 +104,7 @@ def main():
             nrows=nrows,
             ncols=ncols,
             width=17,
-            aspect_ratio=2.0,
+            aspect_ratio=1.8,
         )
     )
 

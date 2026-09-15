@@ -121,10 +121,10 @@ stages:
   
   plot-prevalences-contra-II-III-IV:
     cmd: > 
-      python msp_scripts/plots/contra_prevalences_II_III_IV.py
+      python msp_scripts/plots/contra_prevalences_II_III.py
     deps:
       - uv.lock
-      - msp_scripts/plots/contra_prevalences_II_III_IV.py
+      - msp_scripts/plots/contra_prevalences_II_III.py
       - models/prevalences/prevalence_contra.hdf5
       - models/prevalences/prevalence_ipsi.hdf5
     outs:

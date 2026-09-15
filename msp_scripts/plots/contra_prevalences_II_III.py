@@ -54,7 +54,7 @@ def main():
             for name in f.keys()
         }
 
-    output_path = FIGURES_DIR / "contra_prevalences_II_III_IV.pdf"
+    output_path = FIGURES_DIR / "contra_prevalences_II_III.pdf"
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex='col', figsize=(20*shared.CM_TO_INCH, 20*shared.CM_TO_INCH/4.*nrows))
     fig.suptitle("Contralateral involvement according to midline distance in mm", fontweight='bold', y=0.95)
 
