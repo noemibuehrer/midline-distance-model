@@ -7,7 +7,6 @@ stages:
       data/raw/2023-clb-multisite.csv
       data/raw/2023-isb-multisite.csv
       data/raw/2025-hvh-oropharynx.csv
-      --metrics-file=data/raw/2021-usz-oropharynx-metrics.csv
       --output-path=data/processed/dataset.csv
     deps:
       - uv.lock
@@ -16,7 +15,6 @@ stages:
       - data/raw/2023-clb-multisite.csv
       - data/raw/2023-isb-multisite.csv
       - data/raw/2025-hvh-oropharynx.csv
-      - data/raw/2021-usz-oropharynx-metrics.csv
       - msp_scripts/dataset.py
     outs:
       - data/processed/dataset.csv
@@ -28,7 +26,7 @@ stages:
     deps:
       - uv.lock
       - msp_scripts/plots/msp_volumes.py
-      - data/processed/volumes_crop_reference=GTVp_crop_margin=0_20260807_151808.csv
+      - data/raw/2021-usz-oropharynx-metrics.csv
     outs:
       - reports/figures/msp_performance_assessment.pdf
 

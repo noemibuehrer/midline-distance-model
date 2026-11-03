@@ -1,13 +1,13 @@
-md5: a795ff7602b207768272121e15d5b75d
+md5: 59f2f8c74b07f77822f42aa6a79c4ec7
 frozen: true
 deps:
 - path: 2021-usz-oropharynx/data.csv
   repo:
-    url: https://github.com/lycosystem/lydata
-    rev: 2021-usz-oropharynx-v4
-    rev_lock: 4c41306c0d054fa99e776d06d3c8395883587db0
+    url: git@github.com:lycosystem/lydata.private.git
+    rev: 207063907df6545f192096ef6375d46c2338ae1a
+    rev_lock: 207063907df6545f192096ef6375d46c2338ae1a
 outs:
-- md5: 6528695ea45b220e832a7120c773a76a
-  size: 169719
+- md5: 2101e306d87711c4ef40a9a8b32bb28e
+  size: 181135
   hash: md5
   path: 2021-usz-oropharynx.csv
