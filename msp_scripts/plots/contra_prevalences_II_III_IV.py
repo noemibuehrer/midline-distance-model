@@ -10,7 +10,10 @@ import h5py
 
 from msp_scripts.config import FIGURES_DIR, PREVALENCES_DIR
 
-plot_colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"], COLORS["gray"]]
+plot_colors = {
+    "II": [COLORS["blue"], COLORS["orange"], COLORS["gray"], COLORS["green"], COLORS["red"]],
+    "III": [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"]],
+}
 xmax = [90, 45, 16]
 
 label_map = {
@@ -20,10 +23,89 @@ label_map = {
     3: r"$d_{MSP} > 20$",
 }
 
+targets = {
+    "II": {
+        "T1/2 | no ext.": ScenarioConfig(
+            t_stages=["early"],
+            midext=None,
+            cohort=0,
+            diagnosis=DiagnosisConfig(
+                ipsi = {"max_llh": {}},
+                contra = {"max_llh": {"II": True}}),
+        ),
+        r"T1/2 | $0 < d_{MSP} \leq 10$": ScenarioConfig(
+            t_stages=["early"],
+            midext=None,
+            cohort=1,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"II": True}}),
+        ),
+        r"T3/4 | $0 < d_{MSP} \leq 10$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=1,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"II": True}}),
+        ),
+        r"T3/4 | $10 < d_{MSP} \leq 20$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=2,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"II": True}}),
+        ),
+        r"T3/4 | $d_{MSP} > 20$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=3,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"II": True}}),
+        ),
+    },
+    "III": {
+        "T1/2 | no ext.": ScenarioConfig(
+            t_stages=["early"],
+            midext=None,
+            cohort=0,
+            diagnosis=DiagnosisConfig(
+                ipsi = {"max_llh": {}},
+                contra = {"max_llh": {"III": True}}),
+        ),
+        r"T3/4 | $0 < d_{MSP} \leq 10$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=1,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"III": True}}),
+        ),
+        r"T3/4 | $10 < d_{MSP} \leq 20$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=2,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"III": True}}),
+        ),
+        "T3/4 | $d_{MSP} > 20$": ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=3,
+            diagnosis=DiagnosisConfig(
+            ipsi = {"max_llh": {}},
+            contra = {"max_llh": {"III": True}}),
+        ),
+    },
+}
+
 def main():
     """Plot the figure"""
 
-    nrows, ncols = 2, 3
+    nrows, ncols = 1, 2
     prevalences_file_contra = PREVALENCES_DIR / "prevalence_contra.hdf5"
     prevalences_file_ipsi = PREVALENCES_DIR / "prevalence_ipsi.hdf5"
     plt.rcParams.update(shared.get_fontsizes(base = 9))
@@ -31,7 +113,7 @@ def main():
         shared.get_figsizes(
             nrows=nrows,
             ncols=ncols,
-            aspect_ratio=2.5,
+            aspect_ratio=1.2,
             width=17,
             constrained_layout=True,
             tight_layout=True,
@@ -44,91 +126,83 @@ def main():
     with h5py.File(prevalences_file_contra, "r") as f:
         lookup = {
             name: ScenarioConfig(**from_hdf5_attrs(f[name].attrs))
-            for name in f.keys()
+            for name in f
         }
 
     lookup_ipsi: dict[str, ScenarioConfig] = {}
     with h5py.File(prevalences_file_ipsi, "r") as f:
         lookup_ipsi = {
             name: ScenarioConfig(**from_hdf5_attrs(f[name].attrs))
-            for name in f.keys()
+            for name in f
         }
 
-    output_path = FIGURES_DIR / "contra_prevalences_II_III_IV.pdf"
-    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex='col', figsize=(20*shared.CM_TO_INCH, 20*shared.CM_TO_INCH/4.*nrows))
-    fig.suptitle("Contralateral involvement according to midline distance in mm", fontweight='bold')
+    output_path = FIGURES_DIR / "contra_prevalences_II_III_estro.jpg"
+    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex='col', dpi=500)
 
-    for i, t_stage in enumerate(["early", "late"]):
-        axes[i, 0].set_ylabel(f"{t_stage} T-cat.", fontweight='bold')
-        for j, lnl in enumerate(['II', 'III', 'IV']):
-            axes[0, j].set_title(f"LNL {lnl}", fontweight='bold')
-            content = []
-            # contralatera for different cohorts
-            for cohort, color in zip(range(4), plot_colors):
-                target = ScenarioConfig(
-                    t_stages=[t_stage],
-                    midext=None,
-                    cohort=cohort,
-                    diagnosis=DiagnosisConfig(
-                        ipsi = {"max_llh": {}},
-                        contra = {"max_llh": {lnl: True}}),
-                )
-                match = [name for name, scen in lookup.items() if scen == target]
-                content.append(
-                    Histogram.from_hdf5(
-                        filename = prevalences_file_contra,
-                        dataname = f"{match[0]}",
-                        color = color,
-                        label = label_map[cohort],
-                        bins=35,
-                    )
-                )
-                content.append(
-                    BetaPosterior.from_hdf5(
-                        filename = prevalences_file_contra,
-                        dataname = match[0],
-                        color = color,
-                    )
-                )
-
-            # ipsilateral
-            target = ScenarioConfig(
-                t_stages=[t_stage],
-                midext=None,
-                cohort=None,
-                diagnosis=DiagnosisConfig(
-                    ipsi = {"max_llh": {lnl: True}},
-                    contra = {"max_llh": {}}),
-            )
-            match = [name for name, scen in lookup_ipsi.items() if scen == target]
+    for i, lnl in enumerate(["II", "III"]):
+        axes[i].set_title(f"LNL {lnl}", fontweight='bold')
+        content = []
+        # contralatera for different cohorts
+        for (key, target), color in zip(targets[lnl].items(), plot_colors[lnl]):
+            match = [name for name, scen in lookup.items() if scen == target]
             content.append(
                 Histogram.from_hdf5(
-                    filename = prevalences_file_ipsi,
+                    filename = prevalences_file_contra,
                     dataname = f"{match[0]}",
-                    edgecolor = "black",
-                    hatch='///',
-                    histtype='step',
-                    linewidth=1.8,
-                    label = "ipsilateral",
+                    color = color,
+                    label = key,
                     bins=35,
                 )
             )
             content.append(
                 BetaPosterior.from_hdf5(
-                    filename = prevalences_file_ipsi,
+                    filename = prevalences_file_contra,
                     dataname = match[0],
-                    color = "black",
+                    color = color,
                 )
             )
-            draw(axes[i, j], contents=content, xlims = (0, xmax[j]))
-            handles, labels = axes[i, j].get_legend_handles_labels()
+
+        # ipsilateral
+        target = ScenarioConfig(
+            t_stages=["late"],
+            midext=None,
+            cohort=None,
+            diagnosis=DiagnosisConfig(
+                ipsi = {"max_llh": {lnl: True}},
+                contra = {"max_llh": {}}),
+        )
+        match = [name for name, scen in lookup_ipsi.items() if scen == target]
+        content.append(
+            Histogram.from_hdf5(
+                filename = prevalences_file_ipsi,
+                dataname = f"{match[0]}",
+                edgecolor = "black",
+                hatch='///',
+                histtype='step',
+                linewidth=1.8,
+                label = "T3/4 | ipsilateral",
+                bins=35,
+            )
+        )
+        content.append(
+            BetaPosterior.from_hdf5(
+                filename = prevalences_file_ipsi,
+                dataname = match[0],
+                color = "black",
+            )
+        )
+        draw(axes[i], contents=content, xlims = (0, xmax[i]))
+        if i == 1:
+            handles, labels = axes[i].get_legend_handles_labels()
             blank = Patch(color='none')
             handles = handles + [blank]
             labels = labels + ['']
 
-            axes[i, j].legend(handles, labels, ncol=2, fontsize=7, labelspacing=0.3, borderpad=0.3, columnspacing=0.5)
-            axes[i, j].set_yticks([])
-            axes[1, j].set_xlabel("prevalence [%]",)
+            axes[i].legend(handles, labels, ncol=2, fontsize=7, labelspacing=0.3, borderpad=0.3, columnspacing=0.5)
+        else:
+            axes[i].legend(ncol=2, fontsize=7, labelspacing=0.3, borderpad=0.3, columnspacing=0.5)
+        axes[i].set_yticks([])
+        axes[1].set_xlabel("prevalence [%]",)
 
     fig.subplots_adjust(
         wspace=0.2,   # horizontal space between columns

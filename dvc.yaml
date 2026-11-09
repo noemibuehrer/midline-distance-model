@@ -126,7 +126,7 @@ stages:
       - models/prevalences/prevalence_contra.hdf5
       - models/prevalences/prevalence_ipsi.hdf5
     outs:
-      - reports/figures/contra_prevalences_II_III_IV.pdf
+      - reports/figures/contra_prevalences_II_III_estro.jpg
 
   plot-prevalences-contra-II-III-IV-marg:
     cmd: > 
@@ -210,9 +210,10 @@ stages:
     deps:
       - uv.lock
       - msp_scripts/plots/contra_risks.py
+      - msp_scripts/plots/shared.py
       - models/risks/risks_contra.hdf5
     outs:
-      - reports/figures/risks_contra.pdf
+      - reports/figures/risks_contra.png
       - reports/mean_risks_contra.json
 
   plot-distance-distribution:

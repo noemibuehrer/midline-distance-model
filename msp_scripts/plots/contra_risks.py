@@ -10,28 +10,36 @@ import shared
 
 from msp_scripts.config import FIGURES_DIR, REPORTS_DIR, RISKS_DIR
 
+CAPTION_FS = 9
+CAPTION = (
+    r"$\bf{Figure\ 2.}$ "
+    "Predicted risk of occult disease in contralateral LNL II (top) and "
+    "LNL III (bottom) based on clinical diagnosis. "
+)
+
 
 def main():
     """Plot figure."""
-    nrows, ncols = 3, 1
-    plt.rcParams.update(shared.get_fontsizes(base=9))
-    plt.rcParams.update(
-        shared.get_figsizes(
-            nrows=nrows,
-            ncols=ncols,
-            width=19/2,
-            aspect_ratio=2.2,
-        )
-    )
+    nrows, ncols = 2, 1
+    plt.rcParams.update(shared.get_fontsizes(base=10.5))
+    # plt.rcParams.update(
+    #     shared.get_figsizes(
+    #         nrows=nrows,
+    #         ncols=ncols,
+    #         width=19/2,
+    #         unit
+    #         aspect_ratio=2.2,
+    #     )
+    # )
     risks_file = RISKS_DIR / "risks_contra.hdf5"
 
-    output_path = FIGURES_DIR / "risks_contra.pdf"
-    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharex=True, dpi=300)
+    output_path = FIGURES_DIR / "risks_contra.png"
+    fig, axes = plt.subplots(nrows=nrows, ncols=ncols, figsize=(4, 4), sharex=True, dpi=100, layout="constrained")
 
-    contents = {"II": [], "III": [], "IV": []}
-    mean_lists = {"II": [], "III": [], "IV": []}
-    mean_risks = {"I": {}, "II": {}, "III": {}, "IV": {}, "V": {}, "VII": {}}
-    counter = {"II": 0, "III": 0, "IV": 0}
+    contents = {"II": [], "III": []}
+    mean_lists = {"II": [], "III": []}
+    mean_risks = {"II": {}, "III": {}}
+    counter = {"II": 0, "III": 0}
 
     colors = [COLORS["green"], COLORS["blue"], COLORS["orange"], COLORS["red"], "#6821ab", "#898d96"]
 
@@ -76,20 +84,29 @@ def main():
             )
 
     # sort according to increasing mean
-    for lnl in contents.keys():
+    for lnl in contents:
         means_to_plot = [contents[lnl][i].raw_values.mean() for i in range(len(contents[lnl]))]
         index = np.argsort(means_to_plot)
         backup = contents[lnl].copy()
         contents[lnl] = [backup[i] for i in index]
 
     for ax, (lnl, content) in zip(axes, contents.items()):
-        draw(ax, content, xlims=(0,20), hist_kwargs={"bins": 60})
+        draw(ax, content, xlims=(0,15), hist_kwargs={"bins": 60})
         ax.set_ylabel(f"Contra LNL {lnl}", fontweight = "bold")
         ax.set_yticks([])
         ax.legend()
-    axes[0].set_ylim(0, 1.5)
-    axes[2].set_xlabel('risk [%]')
-    plt.savefig(output_path)
+    axes[0].set_ylim(0, 2.5)
+    axes[1].set_xlabel('risk [%]', fontsize=9)
+
+    # figure description below the panels
+    fig.text(
+        0.0, -0.01,
+        shared.wrap_to_width(fig, CAPTION, CAPTION_FS, max_frac=1.0),
+        transform=fig.transFigure,
+        ha="left", va="top",
+        fontsize=CAPTION_FS,
+    )
+    plt.savefig(output_path, bbox_inches="tight", pad_inches=0.02)
 
 if __name__ == "__main__":
     main()

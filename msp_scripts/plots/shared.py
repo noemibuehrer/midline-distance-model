@@ -67,6 +67,38 @@ def get_figsizes(
         "savefig.pad_inches": pad,
     }
 
+def wrap_to_width(fig, text: str, fontsize: float, max_frac: float) -> str:
+    """Insert line breaks so that each rendered line of `text` (incl. mathtext)
+    is at most `max_frac` of the figure width."""
+    renderer = fig.canvas.get_renderer()
+    max_px = max_frac * fig.bbox.width
+    probe = fig.text(0, 0, "", fontsize=fontsize)
+
+    def width(s: str) -> float:
+        probe.set_text(s)
+        return probe.get_window_extent(renderer).width
+
+    # split on spaces, but keep mathtext ($...$) together as one word
+    words = []
+    for token in text.split(" "):
+        if words and words[-1].count("$") % 2 == 1:
+            words[-1] += " " + token
+        else:
+            words.append(token)
+
+    lines, current = [], ""
+    for word in words:
+        candidate = f"{current} {word}" if current else word
+        if current and width(candidate) > max_px:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    lines.append(current)
+    probe.remove()
+    return "\n".join(lines)
+
+
 Columns = namedtuple(
     "Columns", [
         "inst",
@@ -155,18 +187,24 @@ def dict_key(d):
 
 def get_label(scenario: ScenarioConfig) -> str:
     """Get the label for the scenario."""
-    t_stage_map = {"early": "early", "late": "late"}
+    t_stage_map = {"early": "T1/2", "late": "T3/4"}
     midext_map = {False: "lateral", True: "mid-ext"}
+    cohort_map = {
+        1: r"$0 < d_{MSP} \leq 10$",
+        2: r"$10 < d_{MSP} \leq 20$",
+        3: r"$d_{MSP} > 20$",
+    }
 
     label = get_diag_label(scenario.diagnosis)
     m = scenario.midext
     t = scenario.t_stages[0]
     coh = scenario.cohort
     if coh == 0:
-        coh = "lateral"
+        coh = "no. ext."
     else:
-        coh = f"coh. {coh}"
-    return f"{t_stage_map[t]}; {coh}; {label}"
+        coh_label = cohort_map.get(coh)
+        coh = f"{coh_label}"
+    return f"{t_stage_map[t]} | {coh} | {label}"
 
 def get_diag_label(diagnosis: DiagnosisConfig) -> str:
     """Get the diagnosis label."""
@@ -196,6 +234,6 @@ def get_diag_label(diagnosis: DiagnosisConfig) -> str:
         label += " (FNA+)"
 
     if len(ipsi_positive) == 0 and len(contra_positive) == 0:
-        label += "N0"
+        label += "cN0"
 
     return label
