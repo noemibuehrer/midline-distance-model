@@ -9,39 +9,27 @@ stages:
       data/raw/2025-hvh-oropharynx.csv
       --output-path=data/processed/dataset.csv
     deps:
-      - uv.lock
-      - data/raw/2021-clb-oropharynx.csv
-      - data/raw/2021-usz-oropharynx.csv
-      - data/raw/2023-clb-multisite.csv
-      - data/raw/2023-isb-multisite.csv
-      - data/raw/2025-hvh-oropharynx.csv
-      - msp_scripts/dataset.py
+    - uv.lock
+    - data/raw/2021-clb-oropharynx.csv
+    - data/raw/2021-usz-oropharynx.csv
+    - data/raw/2023-clb-multisite.csv
+    - data/raw/2023-isb-multisite.csv
+    - data/raw/2025-hvh-oropharynx.csv
+    - msp_scripts/dataset.py
     outs:
-      - data/processed/dataset.csv
+    - data/processed/dataset.csv
 
-  # volume-analysis:
-  volume-analysis:
-    cmd: >
-      python msp_scripts/plots/msp_volumes.py
-    deps:
-      - uv.lock
-      - msp_scripts/plots/msp_volumes.py
-      - data/raw/2021-usz-oropharynx-metrics.csv
-    outs:
-      - reports/figures/msp_performance_assessment.pdf
-
-  # data-plots-contra:
   involvement-contra:
     cmd: >
       python msp_scripts/plots/involvement_data_contra.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/involvement_data_contra.py
-      - data/processed/dataset.csv
+    - uv.lock
+    - msp_scripts/plots/involvement_data_contra.py
+    - data/processed/dataset.csv
     outs:
-      - reports/figures/involvement_data_contra.pdf
-      - reports/prev_dist_contra.json
-  
+    - reports/figures/involvement_data_contra.pdf
+    - reports/prev_dist_contra.json
+
   sample-midline:
     cmd: >
       lyscripts sample
@@ -49,38 +37,38 @@ stages:
       --configs models/configs/max_llh.ly.yaml
       --configs models/configs/sampling.ly.yaml
     deps:
-      - uv.lock
-      - data/processed/dataset.csv
-      - models/configs/midline_distance.ly.yaml
+    - uv.lock
+    - data/processed/dataset.csv
+    - models/configs/midline_distance.ly.yaml
     params:
-      - models/configs/max_llh.ly.yaml:
-      - models/configs/sampling.ly.yaml:
+    - models/configs/max_llh.ly.yaml:
+    - models/configs/sampling.ly.yaml:
     outs:
-      - models/histories/midline_distance_sampling.csv
-      - models/samples/midline_distance_sampling.hdf5
+    - models/histories/midline_distance_sampling.csv
+    - models/samples/midline_distance_sampling.hdf5
 
   cohort-evolvement:
     cmd: >
       python msp_scripts/plots/cohort_evolvement.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/cohort_evolvement.py
-      - models/samples/midline_distance_sampling.hdf5
+    - uv.lock
+    - msp_scripts/plots/cohort_evolvement.py
+    - models/samples/midline_distance_sampling.hdf5
     outs:
-      - reports/figures/cohort_evolvement.pdf
-  
+    - reports/figures/cohort_evolvement.pdf
+
   probability-extended:
     cmd: >
       python msp_scripts/plots/prob_extended.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/prob_extended.py
-      - data/processed/dataset.csv
-      - models/samples/midline_distance_sampling.hdf5
+    - uv.lock
+    - msp_scripts/plots/prob_extended.py
+    - data/processed/dataset.csv
+    - models/samples/midline_distance_sampling.hdf5
     outs:
-      - reports/figures/prob_extended.pdf
-      - reports/figures/prob_cohorts.pdf
-  
+    - reports/figures/prob_extended.pdf
+    - reports/figures/prob_cohorts.pdf
+
   prevalences-ipsi:
     cmd: >
       lyscripts compute prevalences
@@ -90,14 +78,14 @@ stages:
       --prevalences.file models/prevalences/prevalence_ipsi.hdf5
       --data.source data/processed/dataset.csv
     deps:
-      - uv.lock
-      - models/samples/midline_distance_sampling.hdf5
-      - data/processed/dataset.csv
+    - uv.lock
+    - models/samples/midline_distance_sampling.hdf5
+    - data/processed/dataset.csv
     params:
-      - models/configs/midline_distance.ly.yaml:
-      - models/configs/scenarios/scenarios_prev_ipsi.ly.yaml:
+    - models/configs/midline_distance.ly.yaml:
+    - models/configs/scenarios/scenarios_prev_ipsi.ly.yaml:
     outs:
-      - models/prevalences/prevalence_ipsi.hdf5
+    - models/prevalences/prevalence_ipsi.hdf5
 
   prevalences-contra:
     cmd: >
@@ -108,86 +96,86 @@ stages:
       --prevalences.file models/prevalences/prevalence_contra.hdf5
       --data.source data/processed/dataset.csv
     deps:
-      - uv.lock
-      - models/samples/midline_distance_sampling.hdf5
-      - data/processed/dataset.csv
+    - uv.lock
+    - models/samples/midline_distance_sampling.hdf5
+    - data/processed/dataset.csv
     params:
-      - models/configs/midline_distance.ly.yaml:
-      - models/configs/scenarios/scenarios_prev_contra.ly.yaml:
+    - models/configs/midline_distance.ly.yaml:
+    - models/configs/scenarios/scenarios_prev_contra.ly.yaml:
     outs:
-      - models/prevalences/prevalence_contra.hdf5
-  
+    - models/prevalences/prevalence_contra.hdf5
+
   plot-prevalences-contra-II-III-IV:
-    cmd: > 
+    cmd: >
       python msp_scripts/plots/contra_prevalences_II_III_IV.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_prevalences_II_III_IV.py
-      - models/prevalences/prevalence_contra.hdf5
-      - models/prevalences/prevalence_ipsi.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_prevalences_II_III_IV.py
+    - models/prevalences/prevalence_contra.hdf5
+    - models/prevalences/prevalence_ipsi.hdf5
     outs:
-      - reports/figures/contra_prevalences_II_III_IV.pdf
+    - reports/figures/contra_prevalences_II_III_IV.pdf
 
   plot-prevalences-contra-II-III-IV-marg:
-    cmd: > 
+    cmd: >
       python msp_scripts/plots/contra_prevalences_II_III_IV_marg.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_prevalences_II_III_IV_marg.py
-      - models/prevalences/prevalence_contra.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_prevalences_II_III_IV_marg.py
+    - models/prevalences/prevalence_contra.hdf5
     outs:
-      - reports/figures/contra_prevalences_II_III_IV_marg.pdf
-  
+    - reports/figures/contra_prevalences_II_III_IV_marg.pdf
+
   plot-prevalences-contra-II-III-comb:
-    cmd: > 
+    cmd: >
       python msp_scripts/plots/contra_prevalences_II_III_comb.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_prevalences_II_III_comb.py
-      - models/prevalences/prevalence_contra.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_prevalences_II_III_comb.py
+    - models/prevalences/prevalence_contra.hdf5
     outs:
-      - reports/figures/contra_prevalences_II_III_comb.pdf
+    - reports/figures/contra_prevalences_II_III_comb.pdf
 
   plot-prevalences-contra-III-comb-marg:
-    cmd: > 
+    cmd: >
       python msp_scripts/plots/contra_prevalences_III_comb_marg.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_prevalences_III_comb_marg.py
-      - models/prevalences/prevalence_contra.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_prevalences_III_comb_marg.py
+    - models/prevalences/prevalence_contra.hdf5
     outs:
-      - reports/figures/contra_prevalences_III_comb_marg.pdf
-  
+    - reports/figures/contra_prevalences_III_comb_marg.pdf
+
   plot-prevalences-ipsi-II:
     cmd: >
       python msp_scripts/plots/ipsi_prevalences_II.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/ipsi_prevalences_II.py
-      - models/prevalences/prevalence_ipsi.hdf5
+    - uv.lock
+    - msp_scripts/plots/ipsi_prevalences_II.py
+    - models/prevalences/prevalence_ipsi.hdf5
     outs:
-      - reports/figures/ipsi_prevalences_II.pdf
-  
+    - reports/figures/ipsi_prevalences_II.pdf
+
   plot-prevalences-ipsi-III:
     cmd: >
       python msp_scripts/plots/ipsi_prevalences_III.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/ipsi_prevalences_III.py
-      - models/prevalences/prevalence_ipsi.hdf5
+    - uv.lock
+    - msp_scripts/plots/ipsi_prevalences_III.py
+    - models/prevalences/prevalence_ipsi.hdf5
     outs:
-      - reports/figures/ipsi_prevalences_III.pdf
-  
+    - reports/figures/ipsi_prevalences_III.pdf
+
   plot-prevalences-ipsi-IV:
     cmd: >
       python msp_scripts/plots/ipsi_prevalences_IV.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/ipsi_prevalences_IV.py
-      - models/prevalences/prevalence_ipsi.hdf5
+    - uv.lock
+    - msp_scripts/plots/ipsi_prevalences_IV.py
+    - models/prevalences/prevalence_ipsi.hdf5
     outs:
-      - reports/figures/ipsi_prevalences_IV.pdf
-  
+    - reports/figures/ipsi_prevalences_IV.pdf
+
   risks-contra:
     cmd: >
       lyscripts compute risks
@@ -196,65 +184,65 @@ stages:
       --configs models/configs/scenarios/scenarios_risk.ly.yaml
       --risks.file models/risks/risks_contra.hdf5
     deps:
-      - uv.lock
-      - models/samples/midline_distance_sampling.hdf5
+    - uv.lock
+    - models/samples/midline_distance_sampling.hdf5
     params:
-      - models/configs/midline_distance.ly.yaml:
-      - models/configs/scenarios/scenarios_risk.ly.yaml:
+    - models/configs/midline_distance.ly.yaml:
+    - models/configs/scenarios/scenarios_risk.ly.yaml:
     outs:
-      - models/risks/risks_contra.hdf5
+    - models/risks/risks_contra.hdf5
 
   plot-risks-contra:
     cmd: >
       python msp_scripts/plots/contra_risks.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_risks.py
-      - models/risks/risks_contra.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_risks.py
+    - models/risks/risks_contra.hdf5
     outs:
-      - reports/figures/risks_contra.pdf
-      - reports/mean_risks_contra.json
+    - reports/figures/risks_contra.pdf
+    - reports/mean_risks_contra.json
 
   plot-distance-distribution:
     cmd: >
       python msp_scripts/plots/dist_midline_distances.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/dist_midline_distances.py
-      - data/processed/dataset.csv
+    - uv.lock
+    - msp_scripts/plots/dist_midline_distances.py
+    - data/processed/dataset.csv
     outs:
-      - reports/figures/distribution_midline_distance.pdf
-  
+    - reports/figures/distribution_midline_distance.pdf
+
   plot-discrepancy:
     cmd: >
       python msp_scripts/plots/discrepancy_clin_alg_ext.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/discrepancy_clin_alg_ext.py
-      - data/processed/dataset.csv
+    - uv.lock
+    - msp_scripts/plots/discrepancy_clin_alg_ext.py
+    - data/processed/dataset.csv
     outs:
-      - reports/figures/lat_discrepancy.pdf
-      - reports/figures/contra_inv_discrepancy.pdf
+    - reports/figures/lat_discrepancy.pdf
+    - reports/figures/contra_inv_discrepancy.pdf
 
   plot-mcmc-diagnostics:
     cmd: >
       python msp_scripts/plots/mcmc_diagnostics.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/mcmc_diagnostics.py
-      - models/samples/midline_distance_sampling.hdf5
-      - models/histories/midline_distance_sampling.csv
+    - uv.lock
+    - msp_scripts/plots/mcmc_diagnostics.py
+    - models/samples/midline_distance_sampling.hdf5
+    - models/histories/midline_distance_sampling.csv
     outs:
-      - reports/figures/mcmc_traceplot.pdf
-      - reports/figures/burnin_history.pdf
-      - reports/figures/mcmc_cornerplot.pdf
-  
+    - reports/figures/mcmc_traceplot.pdf
+    - reports/figures/burnin_history.pdf
+    - reports/figures/mcmc_cornerplot.pdf
+
   plot-contra-evolution:
     cmd: >
       python msp_scripts/plots/contra_state_evolution.py
     deps:
-      - uv.lock
-      - msp_scripts/plots/contra_state_evolution.py
-      - models/samples/midline_distance_sampling.hdf5
+    - uv.lock
+    - msp_scripts/plots/contra_state_evolution.py
+    - models/samples/midline_distance_sampling.hdf5
     outs:
-      - reports/figures/contra_state_evo.pdf
+    - reports/figures/contra_state_evo.pdf

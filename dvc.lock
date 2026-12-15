@@ -2251,26 +2251,6 @@ stages:
       hash: md5
       md5: d192b9469497bf029825ac33f104674d
       size: 19787552
-  volume-analysis:
-    cmd: "python msp_scripts/plots/msp_volumes.py\n"
-    deps:
-    - path: data/raw/2021-usz-oropharynx-metrics.csv
-      hash: md5
-      md5: 49cc58c50c5300be7538c8d2967a69b5
-      size: 49778
-    - path: msp_scripts/plots/msp_volumes.py
-      hash: md5
-      md5: 47dac60b3ef4ff648f70e8ab780e0df0
-      size: 2198
-    - path: uv.lock
-      hash: md5
-      md5: c454d24c2c2a7a27e0ea1c4d3a38bc15
-      size: 1010519
-    outs:
-    - path: reports/figures/msp_performance_assessment.pdf
-      hash: md5
-      md5: 426eb39359b4ffb0f06521e8700a58db
-      size: 24020
   involvement-contra:
     cmd: "python msp_scripts/plots/involvement_data_contra.py\n"
     deps:
