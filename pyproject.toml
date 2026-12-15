@@ -9,7 +9,7 @@ dependencies = [
     "emcee>=3.1.6",
     "loguru>=0.7.3",
     "lydata>=0.4.0",
-    "lymph-model",
+    "lymph-model==2.0.0",
     "lyscripts>=1.0.2",
     "pydantic>=2.13.4",
     "tqdm>=4.70.0",
@@ -39,5 +39,4 @@ requires = ["flit_core >=3.2,<4"]
 build-backend = "flit_core.buildapi"
 
 [tool.uv.sources]
-lymph-model = { path = "../../lycosystem/lymph", editable = true }
-lyscripts = { path = "../../lycosystem/lyscripts", editable = true }
+lyscripts = { git = "https://github.com/lycosystem/lyscripts", rev = "8bd59e1ba488440c9a04be2787335d23b73c5f55" }

@@ -2097,7 +2097,8 @@ wheels = [
 
 [[package]]
 name = "lymph-model"
-source = { editable = "../../lycosystem/lymph" }
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cachetools" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -2106,32 +2107,15 @@ dependencies = [
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "cachetools" },
-    { name = "emcee", marker = "extra == 'docs'" },
-    { name = "emcee", marker = "extra == 'tests'" },
-    { name = "git-cliff", marker = "extra == 'dev'" },
-    { name = "ipython", marker = "extra == 'docs'" },
-    { name = "matplotlib", marker = "extra == 'docs'" },
-    { name = "myst-nb", marker = "extra == 'docs'" },
-    { name = "numpy" },
-    { name = "pandas" },
-    { name = "pre-commit", marker = "extra == 'dev'" },
-    { name = "pytest", marker = "extra == 'tests'" },
-    { name = "pytest-cov", marker = "extra == 'tests'" },
-    { name = "scipy", marker = "extra == 'docs'" },
-    { name = "scipy", marker = "extra == 'tests'" },
-    { name = "sphinx", marker = "extra == 'docs'" },
-    { name = "sphinx-autodoc-typehints", marker = "extra == 'docs'" },
-    { name = "sphinx-book-theme", marker = "extra == 'docs'" },
+sdist = { url = "https://files.pythonhosted.org/packages/bd/1a/9633a9daaf620506957dd88a4134b9c22c5ce752be98927d4d08445ec158/lymph_model-2.0.0.tar.gz", hash = "sha256:bbfd2974b4bd29a773fed4de0a0ec17a8a2aa65bb296bc020503a7e1779996fc", size = 329706, upload-time = "2026-12-14T15:58:47.499Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/92/71cfe01c745e352d7ecdf53dbf6f8cba679052c65d6be145b5db49ba1829/lymph_model-2.0.0-py3-none-any.whl", hash = "sha256:31c32cad185451fe54e114e628fa50d96f48c691c8e07cc61d6d1a15940963e3", size = 70713, upload-time = "2026-12-14T15:58:46.062Z" },
 ]
-provides-extras = ["tests", "dev", "docs"]
 
 [[package]]
 name = "lyscripts"
-source = { editable = "../../lycosystem/lyscripts" }
+version = "1.0.3.dev9"
+source = { git = "https://github.com/lycosystem/lyscripts?rev=8bd59e1ba488440c9a04be2787335d23b73c5f55#8bd59e1ba488440c9a04be2787335d23b73c5f55" }
 dependencies = [
     { name = "corner" },
     { name = "deprecated" },
@@ -2163,44 +2147,6 @@ dependencies = [
     { name = "uvicorn" },
     { name = "xlrd" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "autodoc-pydantic", marker = "extra == 'docs'" },
-    { name = "corner" },
-    { name = "deprecated" },
-    { name = "emcee" },
-    { name = "fastapi" },
-    { name = "git-cliff", marker = "extra == 'dev'" },
-    { name = "h5py" },
-    { name = "joblib" },
-    { name = "loguru" },
-    { name = "lydata", specifier = ">=0.4.0" },
-    { name = "lymph-model", specifier = ">=1.3.3" },
-    { name = "matplotlib" },
-    { name = "myst-parser", marker = "extra == 'docs'" },
-    { name = "numpy" },
-    { name = "numpydantic" },
-    { name = "pandas" },
-    { name = "pre-commit", marker = "extra == 'dev'" },
-    { name = "pydantic" },
-    { name = "pydantic-settings", specifier = ">=2.7.0,!=2.9.0,!=2.9.1" },
-    { name = "pytest", marker = "extra == 'tests'" },
-    { name = "pytest-cov", marker = "extra == 'tests'" },
-    { name = "pytest-mpl", marker = "extra == 'tests'" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "rich-argparse" },
-    { name = "scipy" },
-    { name = "sphinx", marker = "extra == 'docs'" },
-    { name = "sphinx-autodoc-typehints", marker = "extra == 'docs'" },
-    { name = "sphinx-book-theme", marker = "extra == 'docs'" },
-    { name = "sphinxcontrib-programoutput", marker = "extra == 'docs'" },
-    { name = "tables" },
-    { name = "uvicorn" },
-    { name = "xlrd" },
-]
-provides-extras = ["docs", "tests", "dev"]
 
 [[package]]
 name = "markdown-it-py"
@@ -2498,8 +2444,8 @@ requires-dist = [
     { name = "ipykernel", marker = "extra == 'optional'", specifier = ">=7.3.0" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "lydata", specifier = ">=0.4.0" },
-    { name = "lymph-model", editable = "../../lycosystem/lymph" },
-    { name = "lyscripts", editable = "../../lycosystem/lyscripts" },
+    { name = "lymph-model", specifier = "==2.0.0" },
+    { name = "lyscripts", git = "https://github.com/lycosystem/lyscripts?rev=8bd59e1ba488440c9a04be2787335d23b73c5f55" },
     { name = "pydantic", specifier = ">=2.13.4" },
     { name = "ruff", marker = "extra == 'optional'", specifier = ">=0.16.2" },
     { name = "tqdm", specifier = ">=4.70.0" },
