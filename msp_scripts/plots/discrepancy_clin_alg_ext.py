@@ -66,7 +66,7 @@ def main():
     output_path_lnl_inv = FIGURES_DIR / "contra_inv_discrepancy.pdf"
     data_full = pd.read_csv(data_file, header=[0, 1, 2])
     data = data_full.loc[
-        (~data_full[shared.COL.dist_to_midline].isna()) &
+        (~data_full[shared.COL.extension_dist].isna()) &
         (data_full["patient", "core", "institution"] == "University Hospital Zurich") &
         (~data_full["patient", "core", "neck_dissection"])
         ].copy()
@@ -80,15 +80,15 @@ def main():
     dist_cohorts = {}
 
     cohort_defs = {
-        'Both: extended': (data[shared.COL.midext_clin] == True) & (data[shared.COL.midext_ct] == True),
-        'Both: lateralised': (data[shared.COL.midext_clin] == False) & (data[shared.COL.midext_ct] == False),
-        'Alg.: extended / Clin.: lateralised': (data[shared.COL.midext_ct] == True) & (data[shared.COL.midext_clin] == False),
-        'Alg.: lateralised / Clin.: extended': (data[shared.COL.midext_ct] == False) & (data[shared.COL.midext_clin] == True),
+        'Both: extended': (data[shared.COL.midext_clin] == True) & (data[shared.COL.midext_algo] == True),
+        'Both: lateralised': (data[shared.COL.midext_clin] == False) & (data[shared.COL.midext_algo] == False),
+        'Alg.: extended / Clin.: lateralised': (data[shared.COL.midext_algo] == True) & (data[shared.COL.midext_clin] == False),
+        'Alg.: lateralised / Clin.: extended': (data[shared.COL.midext_algo] == False) & (data[shared.COL.midext_clin] == True),
     }
 
     for name, mask in cohort_defs.items():
-        cohort_data = data.loc[mask, [shared.COL.dist_to_midline]].copy()
-        cohort_data['bin'] = pd.cut(cohort_data[shared.COL.dist_to_midline], bins=bins, right=True)
+        cohort_data = data.loc[mask, [shared.COL.extension_dist]].copy()
+        cohort_data['bin'] = pd.cut(cohort_data[shared.COL.extension_dist], bins=bins, right=True)
         
         dist_cohorts_detailed[name] = cohort_data  # Keep full data for investigation
         dist_cohorts[name] = cohort_data['bin'].value_counts().sort_index().to_numpy()  # For plotting
@@ -136,9 +136,9 @@ def main():
 
     desired_order = [r"$d_{MSP} \leq 0$", r"$0 < d_{MSP} \leq 10$", r"$10 < d_{MSP} \leq 20$", r"$d_{MSP} > 20$"]
     colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"]]
-    cohort_data1 = data.loc[(data[shared.COL.midext_ct] != data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
-    cohort_data2 = data.loc[(data[shared.COL.midext_ct] == data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
-    cohort_data3 = data[[*shared.CONTRA_LNLS, shared.COL.dist_to_midline]].copy()
+    cohort_data1 = data.loc[(data[shared.COL.midext_algo] != data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.extension_dist]].copy()
+    cohort_data2 = data.loc[(data[shared.COL.midext_algo] == data[shared.COL.midext_clin]), [*shared.CONTRA_LNLS, shared.COL.extension_dist]].copy()
+    cohort_data3 = data[[*shared.CONTRA_LNLS, shared.COL.extension_dist]].copy()
 
     def categorize_distmid(value):
         if value <= 0:
@@ -150,28 +150,28 @@ def main():
         else:
             return r"$d_{MSP} > 20$"
 
-    cohort_data1[shared.COL.dist_to_midline] = cohort_data1[shared.COL.dist_to_midline].apply(categorize_distmid)
-    cohort_data2[shared.COL.dist_to_midline] = cohort_data2[shared.COL.dist_to_midline].apply(categorize_distmid)
-    cohort_data3[shared.COL.dist_to_midline] = cohort_data3[shared.COL.dist_to_midline].apply(categorize_distmid)
+    cohort_data1[shared.COL.extension_dist] = cohort_data1[shared.COL.extension_dist].apply(categorize_distmid)
+    cohort_data2[shared.COL.extension_dist] = cohort_data2[shared.COL.extension_dist].apply(categorize_distmid)
+    cohort_data3[shared.COL.extension_dist] = cohort_data3[shared.COL.extension_dist].apply(categorize_distmid)
 
 
     cohort_data1['max_llh', 'contra', 'N0'] = ~cohort_data1[[*shared.CONTRA_LNLS]].any(axis=1)
     cohort_data1.columns = cohort_data1.columns.droplevel([0,1])
-    cohort_data1 = cohort_data1[['dist_to_midline', 'N0', *suplevels]]
+    cohort_data1 = cohort_data1[['extension_dist', 'N0', *suplevels]]
 
     cohort_data2['max_llh', 'contra', 'N0'] = ~cohort_data2[[*shared.CONTRA_LNLS]].any(axis=1)
     cohort_data2.columns = cohort_data2.columns.droplevel([0,1])
-    cohort_data2 = cohort_data2[['dist_to_midline', 'N0', *suplevels]]
+    cohort_data2 = cohort_data2[['extension_dist', 'N0', *suplevels]]
 
     cohort_data3['max_llh', 'contra', 'N0'] = ~cohort_data3[[*shared.CONTRA_LNLS]].any(axis=1)
     cohort_data3.columns = cohort_data3.columns.droplevel([0,1])
-    cohort_data3 = cohort_data3[['dist_to_midline', 'N0', *suplevels]]
+    cohort_data3 = cohort_data3[['extension_dist', 'N0', *suplevels]]
 
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharey=True)
 
-    group_and_plot(cohort_data1, 'dist_to_midline', axes[0], colors, desired_order)
-    group_and_plot(cohort_data2, 'dist_to_midline', axes[1], colors, desired_order)
-    group_and_plot(cohort_data3, 'dist_to_midline', axes[2], colors, desired_order)
+    group_and_plot(cohort_data1, 'extension_dist', axes[0], colors, desired_order)
+    group_and_plot(cohort_data2, 'extension_dist', axes[1], colors, desired_order)
+    group_and_plot(cohort_data3, 'extension_dist', axes[2], colors, desired_order)
 
     axes[0].set_ylabel('Contralateral prevalence [%]')
     axes[0].set_title(f'clinical ≠ algorithm ({len(cohort_data1)})')

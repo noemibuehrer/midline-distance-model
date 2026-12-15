@@ -12,7 +12,7 @@ model:
     use_midext_evo: true
     use_mixing: true
     cohorts: {0: false, 1: true, 2: true, 3: true}
-    marginalise_unknown: true
+    marginalize_unknown: true
 
 graph:
   tumor:

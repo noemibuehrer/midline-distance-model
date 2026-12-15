@@ -75,10 +75,10 @@ Columns = namedtuple(
         "t_stage",
         "n_stage",
         "midext",
-        "midext_ct",
+        "midext_algo",
         "midext_clin",
         "ipsi_III",
-        "dist_to_midline",
+        "extension_dist",
     ])
 
 COL = Columns(
@@ -88,10 +88,10 @@ COL = Columns(
     t_stage=("tumor", "core", "t_stage"),
     n_stage=("patient", "core", "n_stage"),
     midext=("tumor", "core", "extension"),
-    midext_ct=("tumor", "core", "extension_alg"),
+    midext_algo=("tumor", "algo", "extension"),
     midext_clin=("tumor", "core", "extension_clin"),
     ipsi_III=("max_llh", "ipsi", "III"),
-    dist_to_midline=("tumor", "core", "dist_to_midline"),
+    extension_dist=("tumor", "algo", "extension_dist"),
 )
 
 CONTRA_LNLS = [
@@ -156,10 +156,8 @@ def dict_key(d):
 def get_label(scenario: ScenarioConfig) -> str:
     """Get the label for the scenario."""
     t_stage_map = {"early": "early", "late": "late"}
-    midext_map = {False: "lateral", True: "mid-ext"}
 
     label = get_diag_label(scenario.diagnosis)
-    m = scenario.midext
     t = scenario.t_stages[0]
     coh = scenario.cohort
     if coh == 0:

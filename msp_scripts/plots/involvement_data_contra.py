@@ -114,21 +114,21 @@ def main():
     # only keep those patients with RT USZ & midline distance information
     data = data_full.loc[
         (data_full["patient", "core", "neck_dissection"] == False) & 
-        (~data_full[shared.COL.dist_to_midline].isna()) & 
+        (~data_full[shared.COL.extension_dist].isna()) & 
         (data_full["patient", "core", "institution"] == "University Hospital Zurich"),
     ].copy()
 
      
-    data[shared.COL.dist_to_midline] = data[shared.COL.dist_to_midline].apply(categorise_distmid)
+    data[shared.COL.extension_dist] = data[shared.COL.extension_dist].apply(categorise_distmid)
 
     output_path = FIGURES_DIR / "involvement_data_contra.pdf"
 
-    df_dist_contra = data[[shared.COL.dist_to_midline, *shared.CONTRA_LNLS]].copy()
+    df_dist_contra = data[[shared.COL.extension_dist, *shared.CONTRA_LNLS]].copy()
     df_dist_contra['max_llh', 'contra', 'N0'] = ~df_dist_contra[[*shared.CONTRA_LNLS]].any(axis=1)
     df_dist_contra.columns = df_dist_contra.columns.droplevel([0,1])
 
     # Force plotting order: N0 first, then I, II, III, IV, V, VII
-    df_dist_contra = df_dist_contra[['dist_to_midline', 'N0', 'I', 'II', 'III', 'IV', 'V', 'VII']]
+    df_dist_contra = df_dist_contra[['extension_dist', 'N0', 'I', 'II', 'III', 'IV', 'V', 'VII']]
 
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, sharey=True, )
 
@@ -137,7 +137,7 @@ def main():
     axes.set_ylabel('Prevalence [%]', fontsize=12)
     axes.tick_params(axis="both", labelsize=11)
 
-    prev_log = group_and_plot(df_dist_contra, 'dist_to_midline', axes, colors, "Midline distance x [mm]", order=desired_order)
+    prev_log = group_and_plot(df_dist_contra, 'extension_dist', axes, colors, "Midline distance x [mm]", order=desired_order)
     axes.set_title('Contralateral involvement', fontweight = 'bold')
     plt.savefig(output_path, bbox_inches='tight')
 

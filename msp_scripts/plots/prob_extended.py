@@ -92,7 +92,7 @@ def main():
     x_vals = np.linspace(0, 1, 500)
     dataset = pd.read_csv(data_file, header=[0, 1, 2])
     data_red = dataset.loc[~dataset["tumor", "core", "extension"].isna()].copy()
-    data_red[shared.COL.dist_to_midline] = data_red[shared.COL.dist_to_midline].apply(categorise_distmid)
+    data_red[shared.COL.extension_dist] = data_red[shared.COL.extension_dist].apply(categorise_distmid)
     data_early = data_red.loc[dataset["tumor", "core", "t_stage"] < 3].copy()
     data_late = data_red.loc[dataset["tumor", "core", "t_stage"] >=3].copy()
 
@@ -101,8 +101,8 @@ def main():
         'ext': len(data_early.loc[data_early["tumor", "core", "extension"]]),
         'ext_tot_coh': len(
             data_early.loc[
-                (~data_early[shared.COL.dist_to_midline].isna() & 
-                 (data_early[shared.COL.dist_to_midline] > 0)
+                (~data_early[shared.COL.extension_dist].isna() & 
+                 (data_early[shared.COL.extension_dist] > 0)
                  )
             ]
         )
@@ -113,16 +113,16 @@ def main():
         'ext': len(data_late.loc[data_late["tumor", "core", "extension"]]),
         'ext_tot_coh': len(
                     data_late.loc[
-                        (~data_late[shared.COL.dist_to_midline].isna() & 
-                         (data_late[shared.COL.dist_to_midline] > 0)
+                        (~data_late[shared.COL.extension_dist].isna() & 
+                         (data_late[shared.COL.extension_dist] > 0)
                          )
                     ]
                 )
     }
 
     for i in range(1,4):
-        early[i] = len(data_early.loc[data_early[shared.COL.dist_to_midline] == i])
-        late[i] = len(data_late.loc[data_late[shared.COL.dist_to_midline] == i])
+        early[i] = len(data_early.loc[data_early[shared.COL.extension_dist] == i])
+        late[i] = len(data_late.loc[data_late[shared.COL.extension_dist] == i])
 
     colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"], "#FDCA40", "#9A8C98", "#688E26"]
 

@@ -52,7 +52,7 @@ def main():
         use_mixing=True,
         cohorts=cohorts,
         use_midext_evo=True,
-        marginalise_unknown=True,
+        marginalize_unknown=True,
     )
 
     model_full = lymph.models.Midline(
@@ -60,7 +60,7 @@ def main():
         use_mixing=True,
         cohorts=cohorts,
         use_midext_evo=True,
-        marginalise_unknown=True,
+        marginalize_unknown=True,
     )
 
     max_time = model.max_time

@@ -26,7 +26,7 @@ def main():
     output_path = FIGURES_DIR / "distribution_midline_distance.pdf"
     data = pd.read_csv(data_file, header=[0, 1, 2])
     data_red = data.loc[
-        (~data[shared.COL.dist_to_midline].isna()) &
+        (~data[shared.COL.extension_dist].isna()) &
         (data["patient", "core", "institution"] == "University Hospital Zurich") &
         (~data["patient", "core", "neck_dissection"])
         ].copy()
@@ -48,19 +48,19 @@ def main():
 
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols)
     axes.hist(
-        early_data[shared.COL.dist_to_midline],
+        early_data[shared.COL.extension_dist],
         range=(-20, 30), bins = 15,
         alpha = 0.7, color=COLORS["blue"],
         label = f"early T-cat. ({len(early_data)})"
         )
     axes.hist(
-        late_data[shared.COL.dist_to_midline],
+        late_data[shared.COL.extension_dist],
         range=(-20, 30), bins = 15,
         alpha = 0.7, color=COLORS["orange"],
         label = f"late T-cat. ({len(late_data)})"
         )
     axes.hist(
-            data_red[shared.COL.dist_to_midline],
+            data_red[shared.COL.extension_dist],
             range=(-20, 30), bins = 15,
             histtype="step", linewidth=1.5,
             color="black",

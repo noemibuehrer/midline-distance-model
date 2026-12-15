@@ -48,16 +48,19 @@ def main(
             filtered_dataset["patient", "core", "institution"]
             == "University Hospital Zurich"
         ),
-        ("tumor", "core", "dist_to_midline")] = -5
+        ("tumor", "algo", "extension_dist")] = -5
     
     # extract new laterality / extension from algorithm, where available
     # otherwise previous clinical information
-    filtered_dataset["tumor", "core", "extension_clin"] = filtered_dataset["tumor", "core", "extension"].copy()
-
-    filtered_dataset["tumor", "core", "extension"] = filtered_dataset["tumor", "core", "extension_clin"].where(
-        filtered_dataset["tumor", "core", "extension_alg"].isna(),
-        filtered_dataset["tumor", "core", "extension_alg"]
+    filtered_dataset["tumor", "core", "extension_clin"] = (
+        filtered_dataset["tumor", "core", "extension"].copy()
     )
+    filtered_dataset["tumor", "core", "extension"] = (
+    filtered_dataset["tumor", "core", "extension_clin"].where(
+        filtered_dataset["tumor", "algo", "extension"].isna(),
+        filtered_dataset["tumor", "algo", "extension"],
+    )
+)
 
     filtered_dataset.to_csv(output_path, index=False)
     logger.info(f"Saved dataset to {output_path = }")
