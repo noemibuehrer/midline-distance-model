@@ -19,11 +19,11 @@ desired_order = [r"$d_{MSP} \leq 0$", r"$0 < d_{MSP} \leq 10$", r"$10 < d_{MSP} 
 colors = [COLORS["blue"], COLORS["orange"], COLORS["green"], COLORS["red"],]
 
 def categorise_distmid(value):
-    if value < 0:
+    if value <= 0:
         return r"$d_{MSP} \leq 0$"
-    elif value < 10:
+    elif value <= 10:
         return r"$0 < d_{MSP} \leq 10$"
-    elif value < 20:
+    elif value <= 20:
         return r"$10 < d_{MSP} \leq 20$"
     else:
         return r"$d_{MSP} > 20$"

@@ -2260,8 +2260,8 @@ stages:
       size: 720786
     - path: msp_scripts/plots/involvement_data_contra.py
       hash: md5
-      md5: f0588e1352a002c4df5ab1560afa9e26
-      size: 4835
+      md5: a0e70ad1dcd2862e6bdaf01f41ba5e97
+      size: 4838
     - path: uv.lock
       hash: md5
       md5: fc3564dc0613096a947042514e7db4c3
@@ -2269,7 +2269,7 @@ stages:
     outs:
     - path: reports/figures/involvement_data_contra.pdf
       hash: md5
-      md5: 01d8f91791e0fa604474948ed7899fc5
+      md5: ce8320ad8956d164b196bc1549ce6dc2
       size: 25352
     - path: reports/prev_dist_contra.json
       hash: md5
