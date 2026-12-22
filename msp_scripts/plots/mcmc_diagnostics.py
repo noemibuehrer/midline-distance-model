@@ -13,8 +13,8 @@ from msp_scripts.config import FIGURES_DIR, HISTORIES_DIR, SAMPLES_DIR
 
 LABELS = [
     'b$_1^{i}$', 'b$_2^{i}$', 'b$_3^{i}$', 'b$_4^{i}$', 'b$_5^{i}$', 'b$_7^{i}$',
-    r'b$_1^{c, \epsilon = \text{False}}$', r'b$_2^{c , \epsilon = \text{False}}$', r'b$_3^{c, \epsilon = \text{False}}$',
-    r'b$_4^{c, \epsilon = \text{False}}$', r'b$_5^{c, \epsilon = \text{False}}$', r'b$_7^{c, \epsilon = \text{False}}$',
+    r'b$_1^{c, \kappa = \text{False}}$', r'b$_2^{c , \kappa = \text{False}}$', r'b$_3^{c, \kappa = \text{False}}$',
+    r'b$_4^{c, \kappa = \text{False}}$', r'b$_5^{c, \kappa = \text{False}}$', r'b$_7^{c, \kappa = \text{False}}$',
     r'$\alpha_1$', r'$\alpha_2$', r'$\alpha_3$',
     r't$_{1\rightarrow2}$', r't$_{2\rightarrow3}$', r't$_{3\rightarrow4}$', r't$_{4\rightarrow5}$',
     'p$_{late}$', r'p$_1$', r'p$_2$', r'p$_3$',

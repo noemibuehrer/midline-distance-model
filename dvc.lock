@@ -2548,8 +2548,8 @@ stages:
       size: 742332680
     - path: msp_scripts/plots/mcmc_diagnostics.py
       hash: md5
-      md5: 8de09584de9775e3414cc5ce523c2d73
-      size: 5003
+      md5: 1d99682152cbffe7f90caa4e45fa68a0
+      size: 4991
     - path: uv.lock
       hash: md5
       md5: fc3564dc0613096a947042514e7db4c3
@@ -2557,16 +2557,16 @@ stages:
     outs:
     - path: reports/figures/burnin_history.pdf
       hash: md5
-      md5: 19fc26d837fa3bf5839f74d103c56ef0
+      md5: 673ad4fee1f4cbb9410fcac35be7cebc
       size: 22667
     - path: reports/figures/mcmc_cornerplot.pdf
       hash: md5
-      md5: 5821df92ecf547301d73626e3e5d9e13
-      size: 5908557
+      md5: 40075b39e28c0a28f54133966ed42568
+      size: 5908259
     - path: reports/figures/mcmc_traceplot.pdf
       hash: md5
-      md5: 0e08bcb2ff3dd15a554365d8654ed478
-      size: 5524753
+      md5: 901b00bdcd006fda0971910fdc9dc8f5
+      size: 5524489
   plot-contra-evolution:
     cmd: "python msp_scripts/plots/contra_state_evolution.py\n"
     deps:
