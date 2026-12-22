@@ -2520,8 +2520,8 @@ stages:
       size: 720786
     - path: msp_scripts/plots/discrepancy_clin_alg_ext.py
       hash: md5
-      md5: 5d1afd00d7cb663bef938be7e86bc23a
-      size: 7185
+      md5: c07d27d01d564b63c8d5a84cf756f3ea
+      size: 7164
     - path: uv.lock
       hash: md5
       md5: fc3564dc0613096a947042514e7db4c3
@@ -2529,11 +2529,11 @@ stages:
     outs:
     - path: reports/figures/contra_inv_discrepancy.pdf
       hash: md5
-      md5: cd22115fe10fd6ee599d74def35778b5
-      size: 21759
+      md5: 1cacd037f06cf6813c114c66ef8f3372
+      size: 21813
     - path: reports/figures/lat_discrepancy.pdf
       hash: md5
-      md5: 258d12c63128cf101786b823e279df64
+      md5: 94226d261e82fdbe644a6a73d4e8d7dd
       size: 17822
   plot-mcmc-diagnostics:
     cmd: "python msp_scripts/plots/mcmc_diagnostics.py\n"

@@ -42,7 +42,7 @@ def group_and_plot(
         )
 
     axes.legend()
-    axes.set_xlim(-0.5, 5.5)
+    axes.set_xlim(-0.5, 6.5)
     axes.grid(visible=True, axis="y")
 
 def main():
@@ -126,7 +126,7 @@ def main():
         shared.get_figsizes(
             nrows=nrows,
             ncols=ncols,
-            aspect_ratio=1.1,
+            aspect_ratio=1.0,
             width=17,
             constrained_layout=True,
             tight_layout=True,
@@ -178,7 +178,7 @@ def main():
     axes[1].set_title(f'clinical = algorithm ({len(cohort_data2)})')
     axes[2].set_title(f'all ({len(cohort_data3)})')
 
-    plt.savefig(output_path_lnl_inv, bbox_inches='tight')
+    plt.savefig(output_path_lnl_inv)
 
 
 if __name__ == "__main__":
